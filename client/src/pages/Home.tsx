@@ -43,7 +43,7 @@ const roles = [
 ];
 
 const stats = [
-  { count: 15, label: "projects built" },
+  { count: 16, label: "projects built" },
   { count: 5, label: "Forage simulations" },
   { count: 3, label: "client builds shipped" },
   { count: 2029, label: "graduation year" },
@@ -419,6 +419,28 @@ export const projects: Project[] = [
     linkLabel: "view live site",
   },
   {
+    slug: "taskclick",
+    releaseDate: "Nov 2026",
+    category: "web",
+    name: "TaskClick",
+    tagline: "Review-first microtask rewards platform for India and the United States",
+    speciality: "Trust-aware earning workflows — verified task completion, auditable points, country-ready payout routing, sponsor webhooks, and fraud review tools.",
+    description: "I built TaskClick as a broader microtask marketplace where members can discover surveys, research, testing, moderation, transcription, data, and sponsor tasks, then submit evidence for review before points become withdrawable.",
+    contribution: "I designed and implemented the task catalog, evidence-based submissions, points ledger, referrals, country-aware payout methods, admin review queues, signed sponsor webhook intake, fraud scoring, deployment pipeline, monitoring hooks, and India/US rollout foundation.",
+    stack: ["React", "TypeScript", "Express", "Drizzle", "MySQL", "PostgreSQL-ready", "Vercel-ready"],
+    results: [
+      { title: "Review before reward", detail: "Task evidence stays pending until a reviewer approves the work, keeping the wallet trail distinct from unverified activity." },
+      { title: "Broader task catalog", detail: "The product supports eight task categories, member levels, a leaderboard, referrals, and a sponsor-facing webhook foundation." },
+      { title: "Country-ready payouts", detail: "India and US profile defaults are modeled alongside UPI, bank, PayPal, ACH, gift-card, and mobile-money payout options." },
+    ],
+    status: "shipped",
+    statusLabel: "shipped · India + US foundation",
+    theme: "civic",
+    link: null,
+    linkLabel: "Vercel deployment pending",
+    github: "https://github.com/tusharsolanki9845-dev/taskclick",
+  },
+  {
     slug: "aeris",
     releaseDate: "Aug 2026",
     category: "web",
@@ -490,7 +512,7 @@ const credentials: Credential[] = [
   },
 ];
 
-const featuredProjectOrder = ["Pizza Connect", "IRONCLASP", "AlphaTech Solutions", "Crocksy", "AI Duniya", "Tehsil Sahayak", "WebClient Hunter", "IEC College Campus Track", "Campus Signal by IEC", "Aeris", "AI Night Security"];
+const featuredProjectOrder = ["TaskClick", "Pizza Connect", "IRONCLASP", "AlphaTech Solutions", "Crocksy", "AI Duniya", "Tehsil Sahayak", "WebClient Hunter", "IEC College Campus Track", "Campus Signal by IEC", "Aeris", "AI Night Security"];
 
 const projectFilters = [
   { id: "all", label: "All releases" },
@@ -508,7 +530,7 @@ const portfolioProjects = [...projects].sort((left, right) => {
 });
 
 const releaseSnapshot = [
-  { state: "verified live", title: "Public releases", detail: "AI Duniya, AlphaTech Solutions, Aeris, IEC College Campus Track, Campus Signal, Pizza Connect, Tehsil Sahayak, NestNavi, IRONCLASP, Crocksy, the portfolio, and the WebClient Hunter frontend are available through their published public URLs. Campus Signal requires a student account before entry; its reviewed Firestore policy remains pending publication." },
+  { state: "verified live", title: "Public releases", detail: "AI Duniya, AlphaTech Solutions, Aeris, IEC College Campus Track, Campus Signal, Pizza Connect, Tehsil Sahayak, NestNavi, IRONCLASP, Crocksy, the portfolio, and the WebClient Hunter frontend are available through their published public URLs. TaskClick is source-available and deployment-ready while its final Vercel connection and live payout credentials remain pending. Campus Signal requires a student account before entry; its reviewed Firestore policy remains pending publication." },
   { state: "verified live", title: "Source-aware campus companion", detail: "IEC College Campus Track is now live. Its public IEC information is clearly separated from prototype-only schedule, attendance, and identity data until an authorised academic-data connection is available." },
   { state: "protected by design", title: "Private workspace boundary", detail: "WebClient Hunter keeps saved records and its protected audit route behind authentication, while the evidence-first public workspace remains available for exploration." },
   { state: "intentional human handoff", title: "Core product boundaries", detail: "Pizza Connect uses WhatsApp for custom-cake consultation, Crocksy uses COD or manual UPI confirmation, and NestNavi shows only authorised published listings without placeholder properties or public owner contacts." },
@@ -1241,7 +1263,7 @@ export default function Home() {
                 </div>
                 <p className="resume-summary">B.Tech CSE (AI & ML) student, AKTU, expected 2029 — building and shipping client and personal web projects throughout.</p>
                 <ul className="resume-highlights">
-                  <li>15 projects built, from solo builds to client-facing e-commerce stores</li>
+                  <li>16 projects built, from solo builds to client-facing e-commerce stores</li>
                   <li>Completed 5 professional simulations via Forage: EY, AIG, Tata, Mastercard, and Siemens</li>
                   <li>Comfortable owning a build end-to-end: frontend, backend, payments, and deployment</li>
                 </ul>
