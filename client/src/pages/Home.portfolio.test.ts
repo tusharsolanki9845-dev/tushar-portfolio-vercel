@@ -60,11 +60,12 @@ describe("recruiter-facing portfolio evidence", () => {
     expect(homeSource).toContain('{ count: 2029, label: "graduation year" }');
     expect(homeSource).toContain('16 projects built, from solo builds to client-facing e-commerce stores');
     expect(homeSource).toContain('name: "IEC College Campus Track"');
-    expect(homeSource).toContain('statusLabel: "live · verified public information"');
-    expect(homeSource).toContain('link: "https://campustrack-iec.vercel.app"');
+    expect(homeSource).toContain('statusLabel: "live · role-based campus portal"');
+    expect(homeSource).toContain('link: "https://campustrack-iec.pages.dev"');
+    expect(homeSource).toContain('github: "https://github.com/tusharsolanki9845-dev/campustrack-iec"');
     expect(homeSource).toContain('linkLabel: "view live website"');
     expect(homeSource).toContain('href={`/projects/${project.slug}`}');
-    expect(homeSource).toContain('releaseDate: "Aug 2026"');
+    expect(homeSource).toContain('releaseDate: "Dec 2026"');
     expect(homeSource).toContain('const projectFilters = [');
     expect(homeSource).toContain('visiblePortfolioProjects.map((project, index)');
     expect(homeSource).toContain('previewImage: "/previews/webclient-hunter.webp"');
