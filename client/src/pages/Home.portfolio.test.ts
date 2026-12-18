@@ -30,7 +30,7 @@ describe("Pizza Connect portfolio entry", () => {
 
 describe("recruiter-facing portfolio evidence", () => {
   it("puts verified original work and live demos ahead of unsupported score or API claims", () => {
-    expect(homeSource).toContain('const featuredProjectOrder = ["TaskClick", "Pizza Connect", "IRONCLASP", "AlphaTech Solutions", "Crocksy", "AI Duniya", "Tehsil Sahayak", "WebClient Hunter", "IEC College Campus Track", "Campus Signal by IEC", "Aeris", "AI Night Security"]');
+    expect(homeSource).toContain('const featuredProjectOrder = ["TaskClick", "Pizza Connect", "IRONCLASP", "AlphaTech Solutions", "Crocksy", "AI Duniya", "Tehsil Sahayak", "WebClient Hunter", "IEC College Campus Track", "ProctorX", "Campus Signal by IEC", "Aeris", "AI Night Security"]');
     expect(homeSource).not.toContain('name: "CampusTrack"');
     expect(homeSource).toContain('visiblePortfolioProjects.map((project, index)');
     expect(homeSource).toContain('Integration experience');
@@ -60,6 +60,9 @@ describe("recruiter-facing portfolio evidence", () => {
     expect(homeSource).toContain('{ count: 3, label: "client builds shipped" }');
     expect(homeSource).toContain('{ count: 2029, label: "graduation year" }');
     expect(homeSource).toContain('16 projects built, from solo builds to client-facing e-commerce stores');
+    expect(homeSource).toContain('name: "ProctorX"');
+    expect(homeSource).toContain('link: "https://proctorx-assessment.netlify.app"');
+    expect(homeSource).toContain('github: "https://github.com/tusharsolanki9845-dev/proctorx"');
     expect(homeSource).toContain('name: "IEC College Campus Track"');
     expect(homeSource).toContain('statusLabel: "live · role-based campus portal"');
     expect(homeSource).toContain('link: "https://campustrack-iec.pages.dev"');

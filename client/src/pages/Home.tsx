@@ -314,6 +314,28 @@ export const projects: Project[] = [
     linkLabel: "view live app",
   },
   {
+    slug: "proctorx",
+    releaseDate: "Dec 2026",
+    category: "campus",
+    name: "ProctorX",
+    tagline: "Privacy-conscious online assessment platform with local AI signals and audit trails",
+    speciality: "Assessment integrity — permission-first MediaPipe camera/audio signals, server-side MCQ scoring, configurable focus policies, and role-scoped review workflows.",
+    description: "I built and deployed a full-stack online exam and proctoring platform backed by Firebase Firestore, Firebase Auth, tRPC, and serverless Netlify Functions. Candidates verify devices with explicit consent and take timed assessments with server-recorded answers, while administrators manage exam policies, review integrity timelines, handle support messages, and export CSV/PDF reports.",
+    contribution: "I designed the assessment OS interface, implemented the tRPC + Express/Netlify Functions backend, integrated Firebase Auth and Firestore persistence, built local focus/audio/face-presence signal monitoring and PDF report export, and verified 62 automated unit and procedure tests.",
+    stack: ["React 19", "TypeScript", "tRPC", "Firebase Auth & Firestore", "MediaPipe", "Netlify Functions"],
+    results: [
+      { title: "Server-side scoring & isolation", detail: "Correct options stay on the server during active attempts, candidate reports are strictly owner-scoped, and administrator consoles enforce role-based access." },
+      { title: "Configurable integrity thresholds", detail: "Supports face-absence, multi-face, focus-loss, and optional microphone-level triggers with automatic warning and integrity-threshold submission states." },
+      { title: "Verified full-stack test suite", detail: "Backed by 22 passing Vitest test files (62 tests), /api/health diagnostics, candidate profile editing, and administrator inventory filters." },
+    ],
+    status: "live",
+    statusLabel: "live · Firebase + tRPC backend",
+    theme: "industrial",
+    link: "https://proctorx-assessment.netlify.app",
+    linkLabel: "view live platform",
+    github: "https://github.com/tusharsolanki9845-dev/proctorx",
+  },
+  {
     slug: "crocksy",
     releaseDate: "Aug 2026",
     category: "commerce",
@@ -516,7 +538,7 @@ const credentials: Credential[] = [
   },
 ];
 
-const featuredProjectOrder = ["TaskClick", "Pizza Connect", "IRONCLASP", "AlphaTech Solutions", "Crocksy", "AI Duniya", "Tehsil Sahayak", "WebClient Hunter", "IEC College Campus Track", "Campus Signal by IEC", "Aeris", "AI Night Security"];
+const featuredProjectOrder = ["TaskClick", "Pizza Connect", "IRONCLASP", "AlphaTech Solutions", "Crocksy", "AI Duniya", "Tehsil Sahayak", "WebClient Hunter", "IEC College Campus Track", "ProctorX", "Campus Signal by IEC", "Aeris", "AI Night Security"];
 
 const projectFilters = [
   { id: "all", label: "All releases" },
