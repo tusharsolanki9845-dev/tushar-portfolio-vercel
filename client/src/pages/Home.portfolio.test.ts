@@ -51,10 +51,11 @@ describe("recruiter-facing portfolio evidence", () => {
     expect(homeSource).toContain('link: "https://alphatech-solutions.vercel.app"');
     expect(homeSource).toContain('github: "https://github.com/tusharsolanki9845-dev/alphatech-solutions"');
     expect(homeSource).toContain('name: "AI Night Security"');
-    expect(homeSource).toContain('statusLabel: "dashboard live · backend connection pending"');
+    expect(homeSource).toContain('statusLabel: "live · Supabase + Netlify backend"');
     expect(homeSource).toContain('link: "https://ai-night-security.netlify.app"');
+    expect(homeSource).toContain('github: "https://github.com/tusharsolanki9845-dev/ai-night-security"');
     expect(homeSource).toContain('linkLabel: "view live dashboard"');
-    expect(homeSource).toContain('remain pending live verification');
+    expect(homeSource).toContain('Connected live to Supabase Postgres');
     expect(homeSource).toContain('{ count: 5, label: "Forage simulations" }');
     expect(homeSource).toContain('{ count: 3, label: "client builds shipped" }');
     expect(homeSource).toContain('{ count: 2029, label: "graduation year" }');
