@@ -179,7 +179,7 @@ a:focus-visible {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: clamp(16px, 2vw, 28px);
   font-family: var(--font-mono);
   font-size: 13px;
   letter-spacing: 0.03em;
@@ -188,6 +188,7 @@ a:focus-visible {
 
 .nav-links a {
   position: relative;
+  white-space: nowrap;
   transition: color 180ms ease;
 }
 
@@ -1555,6 +1556,40 @@ a:focus-visible {
   gap: 12px;
 }
 
+.contact-action-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.contact-action-row .contact-action {
+  flex: 1;
+  min-width: 0;
+  border-bottom: 0;
+}
+
+.contact-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text-muted);
+  font: 500 11px var(--font-mono);
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
+}
+
+.contact-copy-btn:hover,
+.contact-copy-btn.is-copied {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .contact-action {
   display: flex;
   align-items: center;
@@ -1626,6 +1661,58 @@ a:focus-visible {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 1120px) {
+  .availability {
+    display: none;
+  }
+
+  .nav-inner {
+    min-height: 70px;
+    gap: 16px;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 16px;
+    right: 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--panel);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+    z-index: 40;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
+    width: 100%;
+    padding: 12px 14px;
+  }
+
+  .nav-links a::after {
+    right: auto;
+    bottom: 6px;
+    left: 14px;
+    width: 28px;
+  }
+
+  .menu-button {
+    display: block;
+  }
+
+  .nav-actions {
+    gap: 10px;
   }
 }
 
@@ -2499,8 +2586,8 @@ body::before {
 
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(12px);
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.is-visible {
@@ -2524,21 +2611,18 @@ body::before {
 .process-grid > *,
 .skill-grid > *,
 .fit-panel > *,
-.pricing-grid > *,
-.project-list > * {
+.pricing-grid > * {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 560ms cubic-bezier(0.22, 1, 0.36, 1), transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(12px);
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.is-visible .process-grid > *,
 .reveal.is-visible .skill-grid > *,
 .reveal.is-visible .fit-panel > *,
 .reveal.is-visible .pricing-grid > *,
-.reveal.is-visible .project-list > *,
 .section.reveal.is-visible .process-grid > *,
-.section.reveal.is-visible .skill-grid > *,
-.section.reveal.is-visible .project-list > * {
+.section.reveal.is-visible .skill-grid > * {
   opacity: 1;
   transform: translateY(0);
 }
@@ -2707,6 +2791,58 @@ body::before {
 .mockup-window {
   transform: translateZ(4px);
   box-shadow: 0 20px 36px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.08) inset;
+}
+
+@media (max-width: 1120px) {
+  .availability {
+    display: none;
+  }
+
+  .nav-inner {
+    min-height: 70px;
+    gap: 16px;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 16px;
+    right: 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--panel);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+    z-index: 40;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
+    width: 100%;
+    padding: 12px 14px;
+  }
+
+  .nav-links a::after {
+    right: auto;
+    bottom: 6px;
+    left: 14px;
+    width: 28px;
+  }
+
+  .menu-button {
+    display: block;
+  }
+
+  .nav-actions {
+    gap: 10px;
+  }
 }
 
 @media (max-width: 900px) {
@@ -2900,6 +3036,58 @@ body::before {
     0 1px 0 rgba(255, 255, 255, 0.1) inset;
 }
 
+@media (max-width: 1120px) {
+  .availability {
+    display: none;
+  }
+
+  .nav-inner {
+    min-height: 70px;
+    gap: 16px;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 16px;
+    right: 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--panel);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+    z-index: 40;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
+    width: 100%;
+    padding: 12px 14px;
+  }
+
+  .nav-links a::after {
+    right: auto;
+    bottom: 6px;
+    left: 14px;
+    width: 28px;
+  }
+
+  .menu-button {
+    display: block;
+  }
+
+  .nav-actions {
+    gap: 10px;
+  }
+}
+
 @media (max-width: 900px) {
   .project-mockup,
   .project-card.is-tilting .project-mockup,
@@ -2984,6 +3172,58 @@ body::before {
 
 .project-info {
   transform: translateZ(8px);
+}
+
+@media (max-width: 1120px) {
+  .availability {
+    display: none;
+  }
+
+  .nav-inner {
+    min-height: 70px;
+    gap: 16px;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 16px;
+    right: 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--panel);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+    z-index: 40;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
+    width: 100%;
+    padding: 12px 14px;
+  }
+
+  .nav-links a::after {
+    right: auto;
+    bottom: 6px;
+    left: 14px;
+    width: 28px;
+  }
+
+  .menu-button {
+    display: block;
+  }
+
+  .nav-actions {
+    gap: 10px;
+  }
 }
 
 @media (max-width: 900px) {

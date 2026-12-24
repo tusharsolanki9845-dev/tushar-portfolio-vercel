@@ -1,9 +1,9 @@
-import { ArrowUpRight, Download, FileText, Github, Linkedin, Mail, Menu, MessageCircle, Moon, Phone, Send, Sun, X } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Download, FileText, Github, Linkedin, Mail, Menu, MessageCircle, Moon, Phone, Send, Sun, X } from "lucide-react";
 import { track } from "@vercel/analytics";
 import { lazy, Suspense, useEffect, useState, type CSSProperties, type FormEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { buildContactEmailUrl, type ContactFormPayload } from "@/lib/contact";
 
-/* Design: Reference-led dark build log with editorial data panels, amber status accents, and responsive reveal motion. Campus Signal follows this evidence-first portfolio language. */
+/* Design: Reference-led dark build log with editorial data panels, amber status accents, and responsive reveal motion across GitHub, Vercel, Netlify, and Cloudflare releases. */
 
 const Analytics = lazy(() => import("@vercel/analytics/react").then(({ Analytics: AnalyticsComponent }) => ({ default: AnalyticsComponent })));
 
@@ -43,7 +43,7 @@ const roles = [
 ];
 
 const stats = [
-  { count: 16, label: "projects built" },
+  { count: 17, label: "projects built" },
   { count: 5, label: "Forage simulations" },
   { count: 3, label: "client builds shipped" },
   { count: 2029, label: "graduation year" },
@@ -292,26 +292,92 @@ export const projects: Project[] = [
     github: "https://github.com/tusharsolanki9845-dev/campustrack-iec",
   },
   {
-    slug: "campus-signal-iec",
-    releaseDate: "Aug 2026",
+    slug: "studysphere",
+    releaseDate: "Dec 2026",
     category: "campus",
-    previewImage: "/previews/campus-signal.webp",
-    name: "Campus Signal by IEC",
-    tagline: "College event management for discovery, registration, coordination, and student follow-through",
-    speciality: "Event operations — Firebase-ready student and coordinator workflows, final certificate approval gates, and clear preview boundaries when institutional data is not connected.",
-    description: "I built a responsive event-management platform for IEC Group of Institutions, Greater Noida. It brings together event discovery, search and filters, registration feedback, galleries, attendance-aware certificates, academic-calendar access, and Google Calendar handoffs in a single student-facing experience.",
-    contribution: "I created the Campus Signal design system, accessible system-theme support, student and coordinator workspaces, Firebase-ready data and media flows, certificate PDF generation, live-role safeguards, and deployment configuration for Vercel and Netlify.",
-    stack: ["React", "TypeScript", "Firebase", "Firestore", "Firebase Storage", "jsPDF", "Vite"],
+    name: "StudySphere",
+    tagline: "Free academic hub for AKTU & CCSU B.Tech notes, PYQs, syllabus, and practicals",
+    speciality: "Structured academic navigation — course-by-course subjects, verified notes, past papers, and an offline-ready PWA deployed on Cloudflare Pages + Workers.",
+    description: "I built StudySphere as an open-access student learning platform covering AKTU and CCSU subjects, unit-wise syllabus notes, previous-year question papers, and practical guides with zero paywalls or artificial gates.",
+    contribution: "I built the React/TypeScript frontend, Cloudflare Worker API integration, course/semester catalog expansion for AKTU and CCSU students, responsive navigation, and PWA caching.",
+    stack: ["React", "TypeScript", "Vite", "Cloudflare Pages", "Cloudflare Workers", "PWA"],
     results: [
-      { title: "Guarded coordinator workflow", detail: "Live coordinator access requires a trusted Firebase custom admin claim, while the non-production coordinator path is explicitly labelled as a preview." },
-      { title: "Certificate-ready student journey", detail: "Attendance and final coordinator approval control certificate availability before the student can generate a personalised participation PDF." },
-      { title: "Connected operational handoffs", detail: "Gallery, feedback, calendar-document, and Google Calendar template flows are prepared for real Firebase records instead of presenting sample activity as institutional data." },
+      { title: "Full AKTU & CCSU coverage", detail: "Organises semester subjects, notes, PYQs, and practical manuals clearly for engineering students." },
+      { title: "Edge-hosted availability", detail: "Static frontend on Cloudflare Pages paired with an Express/Worker API layer and offline PWA support." },
+      { title: "Open student access", detail: "Every free study resource opens directly without sign-up walls or misleading metrics." },
     ],
     status: "live",
-    statusLabel: "live · access-gated Firebase",
+    statusLabel: "live · Cloudflare Pages",
     theme: "civic",
-    link: "https://campus-signal-iec.vercel.app",
-    linkLabel: "view live app",
+    link: "https://studysphere-44q.pages.dev",
+    linkLabel: "view live site",
+    github: "https://github.com/tusharsolanki9845-dev/studysphere",
+  },
+  {
+    slug: "pdfhub",
+    releaseDate: "Dec 2026",
+    category: "web",
+    name: "PDFHub",
+    tagline: "Privacy-first browser toolbox for 20+ everyday PDF and document utilities",
+    speciality: "Local client-side processing — merge, split, rotate, watermark, image-to-PDF, and inspection utilities running inside the browser without server uploads.",
+    description: "I built PDFHub as an open, ad-free document utility suite on Netlify where files stay on the user's device during processing rather than being uploaded to external servers.",
+    contribution: "I architected the Next.js responsive tool directory, browser-side pdf-lib transformations, accessible controls, refined editorial UI copy, and Netlify production deployment.",
+    stack: ["Next.js", "TypeScript", "pdf-lib", "Tailwind CSS", "Netlify"],
+    results: [
+      { title: "20+ browser-local tools", detail: "Handles merging, extracting, rotating, numbering, and image conversion without account gates or watermarks." },
+      { title: "On-device file privacy", detail: "Processing happens locally in browser memory, so user documents never touch an external upload queue." },
+      { title: "Fast direct workflow", detail: "Clean tool navigation and instant downloads tested end-to-end as a first-time user." },
+    ],
+    status: "live",
+    statusLabel: "live · Netlify",
+    theme: "warm",
+    link: "https://pdfhub-toolbox.netlify.app",
+    linkLabel: "view live site",
+    github: "https://github.com/tusharsolanki9845-dev/pdfhub",
+  },
+  {
+    slug: "omniflow",
+    releaseDate: "Dec 2026",
+    category: "web",
+    name: "OmniFlow",
+    tagline: "Personal AI control center for task orchestration, approvals, and workflow tracking",
+    speciality: "Unified personal operations — account-scoped tasking, approval queues, project timelines, and AI-assisted command workflows deployed on Netlify.",
+    description: "I built OmniFlow as a centralized control center to organize projects, review queues, and AI-assisted workflows from a single responsive interface backed by persistent account state.",
+    contribution: "I streamlined the dashboard navigation, account tasking verification, approval workflow controls, Express/Gemini service integration, and Netlify deployment.",
+    stack: ["React", "TypeScript", "Express", "Firebase Auth", "Tailwind CSS", "Netlify"],
+    results: [
+      { title: "Account-verified tasking", detail: "Tested end-to-end with fresh user registration, task creation, approval toggles, and project state updates." },
+      { title: "Focused command interface", detail: "Removed cluttered placeholders so every route and action reflects working functionality." },
+      { title: "Live Netlify deployment", detail: "Hosted continuously on Netlify with responsive desktop and mobile layouts." },
+    ],
+    status: "live",
+    statusLabel: "live · Netlify",
+    theme: "industrial",
+    link: "https://gentle-basbousa-10894f.netlify.app",
+    linkLabel: "view live site",
+    github: "https://github.com/tusharsolanki9845-dev/omniflow-ai-control-center",
+  },
+  {
+    slug: "agentatlas",
+    releaseDate: "Dec 2026",
+    category: "web",
+    name: "AgentAtlas",
+    tagline: "3D global directory exclusively indexing verified free AI tools and location-aware discovery",
+    speciality: "Interactive 3D globe exploration — curated free global AI catalog, region-aware matching, and Netlify serverless deployment configuration.",
+    description: "I built AgentAtlas as an interactive 3D directory dedicated strictly to free AI tools worldwide, pairing an animated 3D spatial interface with category filters and regional discovery.",
+    contribution: "I upgraded the 3D scene visuals, added location-aware native AI recommendations, purged non-free web directories to focus purely on free AI tools, and refined matching fallbacks.",
+    stack: ["React", "TypeScript", "TanStack Start", "Three.js / 3D", "Supabase", "Netlify config"],
+    results: [
+      { title: "Interactive 3D discovery", detail: "Spatial 3D visual presentation highlights global free AI tools with smooth category filtering and detail sheets." },
+      { title: "Location-aware recommendations", detail: "Supports optional regional access to surface native and fast-working free AI assistants." },
+      { title: "Pure free-AI focus", detail: "Curated specifically around free AI tools with resilient local fallback when external matching keys are absent." },
+    ],
+    status: "live",
+    statusLabel: "live source · 3D free AI directory",
+    theme: "civic",
+    link: null,
+    linkLabel: "Netlify setup in repo",
+    github: "https://github.com/tusharsolanki9845-dev/agentatlas",
   },
   {
     slug: "proctorx",
@@ -491,7 +557,6 @@ export const projects: Project[] = [
 ];
 
 const moreProjects = [
-  { name: "WebClient Hunter", status: "shipped", speciality: "Evidence-first prospect research", description: "A source-labelled prospect-research workspace with bounded OpenStreetMap discovery, separate heuristic website checks, and a clearly marked sample-data demo. The protected PageSpeed API source is released; its separately hosted production route remains under verification." },
   { name: "Build Before You're Ready", status: "shipped", speciality: "Beginner-first developer roadmap", description: "Self-published ebook guiding beginner developers from first line of code to junior-ready." },
   { name: "Birthday Surprise Site", status: "live", speciality: "Emotional interaction design", description: "A single-file interactive site built for my brother — animations, sound effects, and SVG art." },
 ];
@@ -538,7 +603,7 @@ const credentials: Credential[] = [
   },
 ];
 
-const featuredProjectOrder = ["TaskClick", "Pizza Connect", "IRONCLASP", "AlphaTech Solutions", "Crocksy", "AI Duniya", "Tehsil Sahayak", "WebClient Hunter", "IEC College Campus Track", "ProctorX", "Campus Signal by IEC", "Aeris", "AI Night Security"];
+const featuredProjectOrder = ["TaskClick", "StudySphere", "PDFHub", "OmniFlow", "AgentAtlas", "Pizza Connect", "IRONCLASP", "AlphaTech Solutions", "Crocksy", "AI Duniya", "Tehsil Sahayak", "WebClient Hunter", "IEC College Campus Track", "ProctorX", "Aeris", "AI Night Security"];
 
 const projectFilters = [
   { id: "all", label: "All releases" },
@@ -556,7 +621,7 @@ const portfolioProjects = [...projects].sort((left, right) => {
 });
 
 const releaseSnapshot = [
-  { state: "verified live", title: "Public releases", detail: "AI Duniya, AlphaTech Solutions, Aeris, IEC College Campus Track, Campus Signal, Pizza Connect, Tehsil Sahayak, NestNavi, IRONCLASP, Crocksy, TaskClick, the portfolio, and the WebClient Hunter frontend are available through their published public URLs. TaskClick’s managed release is live with its review-first wallet, fraud-aware task flow, and India/US payout foundation; its final Vercel connection and live payout credentials remain pending. Campus Signal requires a student account before entry; its reviewed Firestore policy remains pending publication." },
+  { state: "verified live", title: "Public releases across Vercel, Netlify & Cloudflare", detail: "AI Duniya, AlphaTech Solutions, Aeris, IEC College Campus Track (campustrack-iec.pages.dev), StudySphere (studysphere-44q.pages.dev), PDFHub (pdfhub-toolbox.netlify.app), OmniFlow (gentle-basbousa-10894f.netlify.app), ProctorX, AI Night Security, Pizza Connect, Tehsil Sahayak, NestNavi, IRONCLASP, Crocksy, and WebClient Hunter are verified across their live public URLs. TaskClick and AgentAtlas remain published with verified source and deployment configurations." },
   { state: "verified live", title: "Role-based campus portal", detail: "IEC College Campus Track is live on Cloudflare Pages (campustrack-iec.pages.dev) with mandatory Student login/sign-up, subject-scoped Teacher roll call and internal marks, Administrator oversight, and interactive AKTU academic tools." },
   { state: "protected by design", title: "Private workspace boundary", detail: "WebClient Hunter keeps saved records and its protected audit route behind authentication, while the evidence-first public workspace remains available for exploration." },
   { state: "intentional human handoff", title: "Core product boundaries", detail: "Pizza Connect uses WhatsApp for custom-cake consultation, Crocksy uses COD or manual UPI confirmation, and NestNavi shows only authorised published listings without placeholder properties or public owner contacts." },
@@ -723,6 +788,17 @@ export default function Home() {
   const [contactForm, setContactForm] = useState<ContactFormPayload>({ name: "", email: "", topic: "freelance", message: "" });
   const [contactStarted, setContactStarted] = useState(false);
   const [contactStatus, setContactStatus] = useState("");
+  const [copiedContact, setCopiedContact] = useState<"email" | "phone" | null>(null);
+
+  const copyContactValue = async (field: "email" | "phone", value: string) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopiedContact(field);
+      window.setTimeout(() => setCopiedContact((current) => (current === field ? null : current)), 2000);
+    } catch {
+      setContactStatus(`Copy ${value} directly if clipboard access is blocked.`);
+    }
+  };
 
   useEffect(() => {
     const savedTheme = window.localStorage.getItem("portfolio-theme");
@@ -764,6 +840,19 @@ export default function Home() {
   }, [roleIndex]);
 
   useEffect(() => {
+    const revealElements = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+    const thresholdY = window.innerHeight + 120;
+    const initiallyVisible = revealElements
+      .filter((element) => element.getBoundingClientRect().top < thresholdY && element.id)
+      .map((element) => element.id);
+    if (initiallyVisible.length) {
+      setVisibleSections((previous) => {
+        const next = new Set(previous);
+        initiallyVisible.forEach((id) => next.add(id));
+        return next;
+      });
+    }
+
     const revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -775,9 +864,9 @@ export default function Home() {
           });
         });
       },
-      { rootMargin: "0px 0px -12%", threshold: 0.01 },
+      { rootMargin: "120px 0px 120px 0px", threshold: 0.01 },
     );
-    document.querySelectorAll("[data-reveal]").forEach((element) => revealObserver.observe(element));
+    revealElements.forEach((element) => revealObserver.observe(element));
 
     const navigationSections = new Set(["about", "process", "skills", "credentials", "projects", "faq", "resume", "contact"]);
     const navigationObserver = new IntersectionObserver(
@@ -1289,7 +1378,7 @@ export default function Home() {
                 </div>
                 <p className="resume-summary">B.Tech CSE (AI & ML) student, AKTU, expected 2029 — building and shipping client and personal web projects throughout.</p>
                 <ul className="resume-highlights">
-                  <li>16 projects built, from solo builds to client-facing e-commerce stores</li>
+                  <li>17 projects built, from solo builds to client-facing e-commerce stores</li>
                   <li>Completed 5 professional simulations via Forage: EY, AIG, Tata, Mastercard, and Siemens</li>
                   <li>Comfortable owning a build end-to-end: frontend, backend, payments, and deployment</li>
                 </ul>
@@ -1342,9 +1431,31 @@ export default function Home() {
                 <div className="contact-form-footer"><button className="btn btn-primary" type="submit">Create email draft <Send size={15} /></button><p className="contact-status" aria-live="polite">{contactStatus}</p></div>
               </form>
               <div className="contact-actions" aria-label="Other ways to contact Tushar">
-                <a className="contact-action" href="mailto:tusharsolanki9845@gmail.com"><span><Mail size={14} /> &nbsp;Email me</span><span>↗</span></a>
+                <div className="contact-action-row">
+                  <a className="contact-action" href="mailto:tusharsolanki9845@gmail.com"><span><Mail size={14} /> &nbsp;tusharsolanki9845@gmail.com</span><span>↗</span></a>
+                  <button
+                    type="button"
+                    className={`contact-copy-btn ${copiedContact === "email" ? "is-copied" : ""}`}
+                    onClick={() => copyContactValue("email", "tusharsolanki9845@gmail.com")}
+                    aria-label="Copy email address"
+                  >
+                    {copiedContact === "email" ? <Check size={12} aria-hidden="true" /> : <Copy size={12} aria-hidden="true" />}
+                    {copiedContact === "email" ? "Copied" : "Copy"}
+                  </button>
+                </div>
                 <a className="contact-action" href="https://wa.me/916396015608?text=Hi%20Tushar%2C%20I%20found%20your%20portfolio%20and%20I%27d%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener noreferrer"><span><MessageCircle size={14} /> &nbsp;Chat on WhatsApp</span><span>usually replies within a day ↗</span></a>
-                <a className="contact-action" href="tel:+916396015608"><span><Phone size={14} /> &nbsp;+91 63960 15608</span><span>↗</span></a>
+                <div className="contact-action-row">
+                  <a className="contact-action" href="tel:+916396015608"><span><Phone size={14} /> &nbsp;+91 63960 15608</span><span>↗</span></a>
+                  <button
+                    type="button"
+                    className={`contact-copy-btn ${copiedContact === "phone" ? "is-copied" : ""}`}
+                    onClick={() => copyContactValue("phone", "+916396015608")}
+                    aria-label="Copy phone number"
+                  >
+                    {copiedContact === "phone" ? <Check size={12} aria-hidden="true" /> : <Copy size={12} aria-hidden="true" />}
+                    {copiedContact === "phone" ? "Copied" : "Copy"}
+                  </button>
+                </div>
                 <a className="contact-action" href="https://github.com/tusharsolanki9845-dev" target="_blank" rel="noopener noreferrer"><span><Github size={14} /> &nbsp;@tusharsolanki9845-dev</span><span>↗</span></a>
                 <a className="contact-action" href="https://www.linkedin.com/in/tushar-solanki-915048370" target="_blank" rel="noopener noreferrer"><span><Linkedin size={14} /> &nbsp;/in/tushar-solanki-915048370</span><span>↗</span></a>
               </div>
@@ -1356,7 +1467,7 @@ export default function Home() {
       <footer className="footer">
         <div className="wrap footer-inner">
           <span>© 2026 Tushar Solanki</span>
-          <span className="footer-tagline">Built with HTML, CSS & JS.</span>
+          <span className="footer-tagline">Built with React, TypeScript & Vite.</span>
           <span>Available for freelance work · Khurja, UP</span>
         </div>
       </footer>

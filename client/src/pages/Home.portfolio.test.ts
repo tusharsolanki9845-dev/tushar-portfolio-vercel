@@ -30,8 +30,9 @@ describe("Pizza Connect portfolio entry", () => {
 
 describe("recruiter-facing portfolio evidence", () => {
   it("puts verified original work and live demos ahead of unsupported score or API claims", () => {
-    expect(homeSource).toContain('const featuredProjectOrder = ["TaskClick", "Pizza Connect", "IRONCLASP", "AlphaTech Solutions", "Crocksy", "AI Duniya", "Tehsil Sahayak", "WebClient Hunter", "IEC College Campus Track", "ProctorX", "Campus Signal by IEC", "Aeris", "AI Night Security"]');
+    expect(homeSource).toContain('const featuredProjectOrder = ["TaskClick", "StudySphere", "PDFHub", "OmniFlow", "AgentAtlas", "Pizza Connect", "IRONCLASP", "AlphaTech Solutions", "Crocksy", "AI Duniya", "Tehsil Sahayak", "WebClient Hunter", "IEC College Campus Track", "ProctorX", "Aeris", "AI Night Security"]');
     expect(homeSource).not.toContain('name: "CampusTrack"');
+    expect(homeSource).not.toContain('name: "Campus Signal by IEC"');
     expect(homeSource).toContain('visiblePortfolioProjects.map((project, index)');
     expect(homeSource).toContain('Integration experience');
     expect(homeSource).toContain('OpenStreetMap');
@@ -42,8 +43,8 @@ describe("recruiter-facing portfolio evidence", () => {
     expect(cssSource).toContain('.project-link-primary');
   });
 
-  it("keeps verified summary counters and the Campus Signal live entry accurate", () => {
-    expect(homeSource).toContain('{ count: 16, label: "projects built" }');
+  it("keeps verified summary counters and platform live entries accurate", () => {
+    expect(homeSource).toContain('{ count: 17, label: "projects built" }');
     expect(homeSource).toContain('name: "AI Duniya"');
     expect(homeSource).toContain('link: "https://ai-duniya-crocksy.vercel.app"');
     expect(homeSource).toContain('github: "https://github.com/tusharsolanki9845-dev/ai-duniya"');
@@ -56,10 +57,17 @@ describe("recruiter-facing portfolio evidence", () => {
     expect(homeSource).toContain('github: "https://github.com/tusharsolanki9845-dev/ai-night-security"');
     expect(homeSource).toContain('linkLabel: "view live dashboard"');
     expect(homeSource).toContain('Connected live to Supabase Postgres');
+    expect(homeSource).toContain('name: "StudySphere"');
+    expect(homeSource).toContain('link: "https://studysphere-44q.pages.dev"');
+    expect(homeSource).toContain('name: "PDFHub"');
+    expect(homeSource).toContain('link: "https://pdfhub-toolbox.netlify.app"');
+    expect(homeSource).toContain('name: "OmniFlow"');
+    expect(homeSource).toContain('link: "https://gentle-basbousa-10894f.netlify.app"');
+    expect(homeSource).toContain('name: "AgentAtlas"');
     expect(homeSource).toContain('{ count: 5, label: "Forage simulations" }');
     expect(homeSource).toContain('{ count: 3, label: "client builds shipped" }');
     expect(homeSource).toContain('{ count: 2029, label: "graduation year" }');
-    expect(homeSource).toContain('16 projects built, from solo builds to client-facing e-commerce stores');
+    expect(homeSource).toContain('17 projects built, from solo builds to client-facing e-commerce stores');
     expect(homeSource).toContain('name: "ProctorX"');
     expect(homeSource).toContain('link: "https://proctorx-assessment.netlify.app"');
     expect(homeSource).toContain('github: "https://github.com/tusharsolanki9845-dev/proctorx"');
@@ -75,14 +83,13 @@ describe("recruiter-facing portfolio evidence", () => {
     expect(homeSource).toContain('previewImage: "/previews/webclient-hunter.webp"');
     expect(homeSource).toContain('github: "https://github.com/tusharsolanki9845-dev/Webclient-hunter-ai"');
     expect(cssSource).toContain('.project-filter-bar');
-    expect(homeSource).toContain('statusLabel: "live · access-gated Firebase"');
     expect(homeSource).toContain('name: "Aeris"');
     expect(homeSource).toContain('link: "https://weathernow-zmvf3inw.manus.space"');
     expect(homeSource).toContain('statusLabel: "live · Open-Meteo"');
-    expect(homeSource).toContain('link: "https://campus-signal-iec.vercel.app"');
-    expect(homeSource).toContain('Campus Signal requires a student account before entry');
+    expect(homeSource).not.toContain('campus-signal-iec.vercel.app');
     expect(homeSource).toContain('name: "TaskClick"');
     expect(homeSource).toContain('github: "https://github.com/tusharsolanki9845-dev/taskclick"');
+    expect(homeSource).toContain('Built with React, TypeScript & Vite.');
   });
 
   it("keeps portfolio motion purposeful, accessible, and connected to project exploration", () => {
