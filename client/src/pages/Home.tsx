@@ -563,7 +563,7 @@ export const projects: Project[] = [
 
 const moreProjects: { name: string; status: string; speciality: string; description: string; link?: string; linkLabel?: string }[] = [
   { name: "Build Before You're Ready", status: "shipped", speciality: "Beginner-first developer roadmap", description: "Self-published ebook guiding beginner developers from first line of code to junior-ready." },
-  { name: "Golu Molu's Magical Universe", status: "live · Cloudflare Pages", speciality: "Interactive celebration site", description: "A browser-based celebration & sound experience hosted on Cloudflare Pages for my brother — animations, SVG scenes, and audio interactions.", link: "https://golu-molu-magical-universe.pages.dev", linkLabel: "view live site" },
+  { name: "Birthday Surprise Site", status: "live", speciality: "Emotional interaction design", description: "A single-file interactive site built for my brother — animations, sound effects, and SVG art." },
 ];
 
 const integrationExperience = [
