@@ -62,7 +62,8 @@ describe("recruiter-facing portfolio evidence", () => {
     expect(homeSource).toContain('name: "PDFHub"');
     expect(homeSource).toContain('link: "https://pdfhub-toolbox.netlify.app"');
     expect(homeSource).toContain('name: "OmniFlow"');
-    expect(homeSource).toContain('link: "https://gentle-basbousa-10894f.netlify.app"');
+    expect(homeSource).toContain('statusLabel: "live · Netlify (SSO-gated)"');
+    expect(homeSource).toContain('gentle-basbousa-10894f.netlify.app');
     expect(homeSource).toContain('name: "AgentAtlas"');
     expect(homeSource).toContain('{ count: 5, label: "Forage simulations" }');
     expect(homeSource).toContain('{ count: 3, label: "client builds shipped" }');
