@@ -90,6 +90,9 @@ describe("recruiter-facing portfolio evidence", () => {
     expect(homeSource).not.toContain('campus-signal-iec.vercel.app');
     expect(homeSource).toContain('name: "TaskClick"');
     expect(homeSource).toContain('github: "https://github.com/tusharsolanki9845-dev/taskclick"');
+    expect(homeSource).toContain('100,800 search routes');
+    expect(homeSource).toContain('https://golu-molu-magical-universe.pages.dev');
+    expect(homeSource).toContain('Release snapshot · December 2026');
     expect(homeSource).toContain('Built with React, TypeScript & Vite.');
   });
 

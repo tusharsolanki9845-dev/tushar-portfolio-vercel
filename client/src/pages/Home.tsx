@@ -171,22 +171,22 @@ const faqs = [
 ];
 
 const skillGroups = [
-  { name: "Frontend", items: ["HTML5", "CSS3", "JavaScript", "Responsive Design", "Accessibility"] },
-  { name: "Backend & Data", items: ["Node.js", "Express", "Supabase", "PostgreSQL", "SQLite"] },
-  { name: "Payments & Deploy", items: ["COD / UPI Handoff", "Vercel", "Netlify", "GitHub Pages"] },
-  { name: "AI & Automation", items: ["Prompt Engineering", "GPT-4o-mini API", "Claude API", "Make.com"] },
+  { name: "Frontend", items: ["React", "TypeScript", "JavaScript", "HTML5 & CSS3", "Responsive Design"] },
+  { name: "Backend & Data", items: ["Node.js", "Express", "Supabase", "Firebase & Firestore", "PostgreSQL"] },
+  { name: "Payments & Deploy", items: ["COD / UPI Handoff", "Vercel", "Netlify", "Cloudflare Pages"] },
+  { name: "AI & Automation", items: ["Prompt Engineering", "GPT-4o-mini API", "Claude API", "Gemini / Workflow"] },
 ];
 
 export const projects: Project[] = [
   {
     slug: "ai-duniya",
-    releaseDate: "Oct 2026",
+    releaseDate: "Dec 2026",
     category: "web",
     name: "AI Duniya",
     tagline: "Learning and innovation studio for making AI easier to understand",
     speciality: "AI learning experiences — practical courses, interactive labs, guided exams, and a focused site guide in one approachable platform.",
     description: "I built a learning and innovation studio that turns AI concepts into approachable, interactive experiences. Visitors can explore guided lessons, run original browser-based labs, test their understanding, and move through the platform without relying on external AI APIs.",
-    contribution: "I shaped the product architecture, learning flows, interactive rover and neural-sandbox experiences, tokenizer and prompt-builder tools, exam runner, site-guide interaction, responsive visual system, and deployable web and Android-ready foundation.",
+    contribution: "I shaped the product architecture, learning flows, interactive rover and neural-sandbox experiences, tokenizer and prompt-builder tools, exam runner, site-guide interaction, responsive visual system (`01`–`06` sections, instant course filter reset, laptop/desktop nav), and deployable web and Android-ready foundation.",
     stack: ["React", "Vite", "Tailwind CSS", "Framer Motion", "Interactive Labs", "Capacitor"],
     results: [
       { title: "Learn by interacting", detail: "Original browser-based labs make abstract AI ideas tangible through visual experiments, simulations, and guided controls." },
@@ -202,13 +202,13 @@ export const projects: Project[] = [
   },
   {
     slug: "alphatech-solutions",
-    releaseDate: "Oct 2026",
+    releaseDate: "Dec 2026",
     category: "web",
     name: "AlphaTech Solutions",
     tagline: "Business website and Android-ready service platform for a technology studio",
     speciality: "Client-facing service delivery — clear packages, quote handoffs, mobile-ready PWA behavior, and a native Android build path.",
     description: "I built a polished service website for AlphaTech Solutions with focused sections for services, packages, process, FAQs, and contact. The experience is designed to turn a visitor's question into a direct quote conversation while remaining fast and installable on mobile.",
-    contribution: "I implemented the responsive interface, service and package presentation, accessible navigation and modal flows, WhatsApp quote handoffs, PWA shell, deployment configuration, TypeScript source build, and Capacitor Android packaging workflow.",
+    contribution: "I implemented the responsive interface, service and showcase links (`StudySphere`, `campustrack-iec.pages.dev`), accessible navigation and modal flows, WhatsApp quote handoffs, cache-versioned PWA shell, TypeScript build, and Capacitor Android packaging workflow.",
     stack: ["TypeScript", "esbuild", "PWA", "Capacitor", "Android", "Vercel"],
     results: [
       { title: "Clear service journey", detail: "Visitors can move from services and packages to a prefilled quote conversation without a heavy backend or confusing checkout state." },
@@ -391,8 +391,8 @@ export const projects: Project[] = [
     stack: ["React 19", "TypeScript", "tRPC", "Firebase Auth & Firestore", "MediaPipe", "Netlify Functions"],
     results: [
       { title: "Server-side scoring & isolation", detail: "Correct options stay on the server during active attempts, candidate reports are strictly owner-scoped, and administrator consoles enforce role-based access." },
-      { title: "Configurable integrity thresholds", detail: "Supports face-absence, multi-face, focus-loss, and optional microphone-level triggers with automatic warning and integrity-threshold submission states." },
-      { title: "Verified full-stack test suite", detail: "Backed by 22 passing Vitest test files (62 tests), /api/health diagnostics, candidate profile editing, and administrator inventory filters." },
+      { title: "Configurable integrity thresholds", detail: "Supports face-absence, multi-face, focus-loss, and optional microphone-level triggers with full-brightness dark-cyber `/signin`, `/signup`, and 404 routes." },
+      { title: "Verified full-stack test suite", detail: "Backed by 22 passing Vitest test files (62 tests, 3 env-gated skipped), /api/health diagnostics, candidate profile editing, and administrator inventory filters." },
     ],
     status: "live",
     statusLabel: "live · Firebase + tRPC backend",
@@ -403,17 +403,17 @@ export const projects: Project[] = [
   },
   {
     slug: "crocksy",
-    releaseDate: "Aug 2026",
+    releaseDate: "Dec 2026",
     category: "commerce",
     name: "Crocksy",
     tagline: "Full-stack luxury crockery e-commerce platform",
     speciality: "Commerce operations — authentication, cart, wishlist, checkout, and admin control in one storefront.",
     description: "I built and deployed a responsive e-commerce platform with authentication, cart, wishlist, checkout, and an owner administration flow, then moved its customer data path to Firebase.",
-    contribution: "I owned the storefront UX, account flows, cart state, protected data migration, and production fixes.",
+    contribution: "I owned the storefront UX, account flows, cart state, contact confirmation & owner asset cleanup, protected data migration, and production fixes (17/17 passing tests).",
     stack: ["HTML/CSS/JS", "Firebase Auth", "Firestore", "Vercel"],
     results: [
       { title: "Customer account flow", detail: "Email/password and Google entry points, with mobile-sized password controls tested for clear touch targets." },
-      { title: "Commerce workflow", detail: "Catalog, account-scoped cart and wishlist behavior, plus COD or manual UPI confirmation through WhatsApp." },
+      { title: "Commerce workflow", detail: "Catalog, account-scoped cart and wishlist behavior, live contact alerts (`+91 63960 15608`), and COD or manual UPI confirmation through WhatsApp." },
       { title: "Trust-first storefront", detail: "Public ratings and testimonials were removed rather than invented; customer data stays behind Firebase controls." },
     ],
     status: "live",
@@ -421,42 +421,44 @@ export const projects: Project[] = [
     theme: "luxury",
     link: "https://crocksy.vercel.app",
     linkLabel: "view project",
+    github: "https://github.com/tusharsolanki9845-dev/Crocksy",
   },
   {
     slug: "ironclasp",
-    releaseDate: "Aug 2026",
+    releaseDate: "Dec 2026",
     category: "commerce",
     name: "IRONCLASP",
     tagline: "E-commerce store for a hardware manufacturer client",
     speciality: "Hardware commerce operations — Firestore-backed catalog and orders, protected admin access, manual phone-confirmation handoff, and free-tier deployment design.",
     description: "I migrated this hardware-store product from local files to Firestore, then deployed its Node/Express storefront on a no-cost Vercel runtime with server-only Firebase credentials. The current public checkout submits a request for WhatsApp phone confirmation; it does not show a live card or UPI payment selector.",
-    contribution: "I rebuilt persistence, protected admin and order routes, disabled unsafe free-tier uploads, and verified the deployed catalog, checkout-state, and health boundaries.",
+    contribution: "I rebuilt persistence, protected `/admin` and order routes, added race-safe catalog search, disabled unsafe free-tier uploads, and verified 9/9 automated tests plus live checkout/admin paths.",
     stack: ["Vanilla JS", "Node.js", "Express", "Firestore", "WhatsApp Confirmation", "PWA", "Vercel"],
     results: [
       { title: "Firestore-backed state", detail: "Products, orders, stock changes, and backup metadata moved from local JSON into transactional Firestore operations." },
-      { title: "Protected operations", detail: "Admin sessions are signed; unauthenticated order-record access is rejected by the deployed service." },
-      { title: "Truthful request state", detail: "The public flow submits a request only; the store must confirm the customer phone number, availability, and payment details on WhatsApp before accepting any order." },
+      { title: "Protected operations", detail: "Admin sessions are signed (`tusharsolanki9845@gmail.com` owner identity, env-driven server password); unauthenticated order-record access is rejected." },
+      { title: "Truthful request state", detail: "The public flow validates phone inputs cleanly and submits a request for WhatsApp phone confirmation before accepting any order." },
     ],
     status: "live",
     statusLabel: "live · Firestore-backed",
     theme: "industrial",
     link: "https://ironclasp-store-live.vercel.app",
     linkLabel: "view live site",
+    github: "https://github.com/tusharsolanki9845-dev/ironclasp",
     isClient: true,
   },
   {
     slug: "pizza-connect",
-    releaseDate: "Aug 2026",
+    releaseDate: "Dec 2026",
     category: "commerce",
     name: "Pizza Connect",
     tagline: "Production ordering PWA for a local pizzeria & bakery in Khurja",
-    speciality: "WhatsApp-first ordering — a 54-item menu, cart, payment intent, and direct outlet confirmation.",
-    description: "I built a mobile-first ordering PWA for a Khurja outlet with a 54-item vegetarian menu, persistent cart, COD and UPI options, a WhatsApp confirmation handoff, and offline support.",
-    contribution: "I implemented the menu experience, cart and payment-intent flow, offline-ready PWA support, and production typography refinements.",
+    speciality: "WhatsApp-first ordering — a 54-item menu, persistent cart with inline quantity steppers, payment intent, and direct outlet confirmation.",
+    description: "I built a mobile-first ordering PWA for a Khurja outlet with a 54-item vegetarian menu, persistent cart with in-drawer quantity controls, COD and UPI options, OpenStreetMap/Google map embeds, a WhatsApp confirmation handoff, and offline support.",
+    contribution: "I implemented the menu experience, cart drawer stepper and payment-intent flow, strict CSP headers, offline-ready PWA support, and contrast/typography refinements.",
     stack: ["HTML/CSS/JS", "PWA", "COD / UPI", "WhatsApp Ordering", "Vercel"],
     results: [
       { title: "Offline-ready storefront", detail: "Install-ready assets and a resilient cache keep the core menu experience available when connectivity is intermittent." },
-      { title: "Clear WhatsApp handoff", detail: "The cart turns selected items and customer details into one order request for outlet confirmation before preparation." },
+      { title: "Clear WhatsApp handoff", detail: "In-drawer `−`/`+` steppers and customer details bundle cleanly into one order request for outlet confirmation." },
       { title: "Flexible payment intent", detail: "COD and UPI choices are captured before the order request, making the intended payment method clear to the outlet." },
     ],
     status: "live",
@@ -464,41 +466,43 @@ export const projects: Project[] = [
     theme: "warm",
     link: "https://pizza-connect-pwa-crocksy.vercel.app",
     linkLabel: "view live site",
+    github: "https://github.com/tusharsolanki9845-dev/pizza-connect-pwa",
     isClient: true,
   },
   {
     slug: "tehsil-sahayak",
-    releaseDate: "Aug 2026",
+    releaseDate: "Dec 2026",
     category: "civic",
     name: "Tehsil Sahayak",
     tagline: "Bilingual civic-services guidance PWA for Uttar Pradesh residents",
-    speciality: "Civic navigation — 20,160 source-traceable Hindi/English search phrasings linked to official service routes for certificates, land records, and grievances.",
-    description: "I built a bilingual civic-service PWA that helps Uttar Pradesh residents search for the correct official route before visiting a tehsil office, with 20,160 labelled query phrasings that retrieve cited service cards rather than unsupported policy answers.",
-    contribution: "I structured the plain-language service flows, bilingual retrieval index, source disclosures, responsive PWA shell, and official-link handoffs.",
+    speciality: "Civic navigation — 100,800 source-traceable Hindi/English search phrasings linked to official service routes for certificates, land records, and grievances.",
+    description: "I built a bilingual civic-service PWA that helps Uttar Pradesh residents search for the correct official route before visiting a tehsil office, with 100,800 labelled query phrasings that retrieve cited service cards rather than unsupported policy answers.",
+    contribution: "I structured the plain-language service flows, bilingual retrieval index, strict Indian PIN format checker, mobile navigation drawer, full Hindi translations, and official-link handoffs (16/16 automated tests).",
     stack: ["JavaScript", "Bilingual UX", "PWA", "Source-traceable Search", "Official Service Links"],
     results: [
-      { title: "20,160 search routes", detail: "Labelled Hindi and English search phrasings guide visitors to source-linked service cards without claiming to provide 20,160 official answers." },
+      { title: "100,800 search routes", detail: "Labelled Hindi and English search phrasings guide visitors to source-linked service cards across 7 UP civic services without claiming to provide official decisions." },
       { title: "Official-route evidence", detail: "Each indexed phrasing maps to an existing service record with an official government URL and a displayed source-review date." },
-      { title: "Privacy-first civic guidance", detail: "The product collects no application data, processes no payments, and directs visitors to confirm current requirements with the responsible authority." },
+      { title: "Privacy-first civic guidance", detail: "Rejects invalid PIN patterns like 000000 locally, collects no application data, and directs visitors to confirm requirements with the responsible authority." },
     ],
     status: "live",
     statusLabel: "live",
     theme: "civic",
     link: "https://tehsil-sahayak.vercel.app",
     linkLabel: "view live site",
+    github: "https://github.com/tusharsolanki9845-dev/tehsil-sahayak",
   },
   {
     slug: "nestnavi",
-    releaseDate: "Aug 2026",
+    releaseDate: "Dec 2026",
     category: "web",
     name: "NestNavi",
     tagline: "Trust-first hostel, PG & co-living finder for students and working professionals",
-    speciality: "Verified listing operations — Firebase-backed public records, a device-only shortlist, and an authorised administrator workspace without fake bookings or sample properties.",
-    description: "I built a browser-first hostel and PG finder whose public cards now load only from Firestore records marked as published. Until an authorised administrator reviews a genuine record, the live site presents an honest empty state instead of invented properties.",
-    contribution: "I designed the transparent discovery and shortlist flows, owner-review handoff, Google-authenticated administrator workspace, Firestore access controls, and cache-safe PWA delivery.",
+    speciality: "Verified listing operations — Firebase-backed public records, a device-only shortlist, mobile drawer nav, and an authorised administrator workspace without placeholder properties.",
+    description: "I built a browser-first hostel and PG finder whose public cards load only from Firestore records marked as published. Until an authorised administrator reviews a genuine record, the live site presents an honest empty state instead of invented properties.",
+    contribution: "I designed the transparent discovery and shortlist flows, mobile navigation drawer, owner-review handoff, Google-authenticated administrator workspace, Firestore access controls, and cache-safe PWA delivery (12/12 passing tests).",
     stack: ["JavaScript", "Firebase", "Firestore", "Google Sign-In", "PWA", "Vercel"],
     results: [
-      { title: "Genuine public inventory", detail: "The public finder queries only Firestore listings approved for publication; the live empty state is shown when no verified record is available." },
+      { title: "Genuine public inventory", detail: "The public finder queries only Firestore listings approved for publication and disables sorting until at least two published stays exist." },
       { title: "Protected listing controls", detail: "A Google-authenticated workspace is restricted to the authorised owner account for creating, editing, publishing, unpublishing, or removing listing records." },
       { title: "Cache-safe release", detail: "The service worker now uses versioned network-first navigation, preventing a returning browser from continuing to receive retired sample-listing code." },
     ],
@@ -507,6 +511,7 @@ export const projects: Project[] = [
     theme: "civic",
     link: "https://nestnavi-hostel-pg-finder.vercel.app",
     linkLabel: "view live site",
+    github: "https://github.com/tusharsolanki9845-dev/nestnavi-hostel-pg-finder",
   },
   {
     slug: "taskclick",
@@ -556,9 +561,9 @@ export const projects: Project[] = [
   },
 ];
 
-const moreProjects = [
+const moreProjects: { name: string; status: string; speciality: string; description: string; link?: string; linkLabel?: string }[] = [
   { name: "Build Before You're Ready", status: "shipped", speciality: "Beginner-first developer roadmap", description: "Self-published ebook guiding beginner developers from first line of code to junior-ready." },
-  { name: "Birthday Surprise Site", status: "live", speciality: "Emotional interaction design", description: "A single-file interactive site built for my brother — animations, sound effects, and SVG art." },
+  { name: "Golu Molu's Magical Universe", status: "live · Cloudflare Pages", speciality: "Interactive celebration site", description: "A browser-based celebration & sound experience hosted on Cloudflare Pages for my brother — animations, SVG scenes, and audio interactions.", link: "https://golu-molu-magical-universe.pages.dev", linkLabel: "view live site" },
 ];
 
 const integrationExperience = [
@@ -1345,12 +1350,17 @@ export default function Home() {
                   <h4>{project.name}</h4>
                   <p className="more-speciality">Speciality: {project.speciality}</p>
                   <p>{project.description}</p>
+                  {project.link && (
+                    <a className="project-link project-link-primary" href={project.link} target="_blank" rel="noopener noreferrer" style={{ marginTop: "12px", display: "inline-flex" }}>
+                      {project.linkLabel || "view live site"} <ArrowUpRight size={14} />
+                    </a>
+                  )}
                 </article>
               ))}
             </div>
             <section className="section" aria-labelledby="release-snapshot-title">
               <div className="section-heading">
-                <p className="eyebrow">Release snapshot · August 2026</p>
+                <p className="eyebrow">Release snapshot · December 2026</p>
                 <h3 className="section-title" id="release-snapshot-title">What is live, and what still needs a real-world check</h3>
                 <p className="section-sub">This snapshot separates verified public releases from source-verified work and tasks that legitimately require owner data, a separate customer account, or a provider test session.</p>
               </div>
@@ -1387,7 +1397,7 @@ export default function Home() {
               <div className="resume-file">
                 <div className="file-head"><span className="file-type"><FileText size={16} /> PDF</span><span className="file-size">24 KB</span></div>
                 <h3 className="file-name">Tushar_Solanki_Resume.pdf</h3>
-                <p className="file-meta">Updated Aug 2026</p>
+                <p className="file-meta">Updated Dec 2026</p>
                 <a className="project-link" href="/Tushar_Solanki_Resume.pdf" target="_blank" rel="noopener noreferrer">Preview document <ArrowUpRight size={14} /></a>
               </div>
             </div>
