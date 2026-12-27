@@ -2,7 +2,7 @@
 
 The personal portfolio of **Tushar Solanki**, a freelance web developer and B.Tech CSE (AI & ML) student. The site presents selected products, technical capabilities, résumé access, and contact information in a focused client-facing experience.
 
-**Live portfolio:** [tushar-portfolio-vercel.vercel.app](https://tushar-portfolio-vercel.vercel.app/)
+**Live portfolio:** [tushar-portfolio-live.vercel.app](https://tushar-portfolio-live.vercel.app/)
 
 ## What the site communicates
 
@@ -49,4 +49,4 @@ The project is a static frontend and does not require server-side secrets. Priva
 
 ## Professional contact
 
-For project work, collaboration, or technical conversations, visit the [live portfolio](https://tushar-portfolio-vercel.vercel.app/) and use the contact details presented there.
+For project work, collaboration, or technical conversations, visit the [live portfolio](https://tushar-portfolio-live.vercel.app/) and use the contact details presented there.

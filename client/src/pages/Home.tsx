@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, Copy, Download, FileText, Github, Linkedin, Mail, Menu, MessageCircle, Moon, Phone, Send, Sun, X } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Check, Copy, Download, FileText, Github, Linkedin, Mail, Menu, MessageCircle, Moon, Phone, Send, Sun, X } from "lucide-react";
 import { track } from "@vercel/analytics";
 import { lazy, Suspense, useEffect, useState, type CSSProperties, type FormEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { buildContactEmailUrl, type ContactFormPayload } from "@/lib/contact";
@@ -94,9 +94,9 @@ const engagementNotes = [
 ];
 
 const pricingBands = [
-  { name: "Brochure / business site", range: "₹5,000 – 15,000", timeline: "5–10 days", detail: "Clear service or shop presence — pages, contact, mobile-first layout." },
-  { name: "Ordering / WhatsApp flow", range: "₹15,000 – 35,000", timeline: "2–4 weeks", detail: "Menu, cart, COD/UPI, and WhatsApp handoff without monthly platform fees." },
-  { name: "Admin + payments", range: "₹30,000 – 60,000", timeline: "3–6 weeks", detail: "Custom admin, order tracking, and payment flows when you outgrow a simple storefront." },
+  { name: "Brochure / business site", range: "₹2,999 – 7,999", timeline: "3–7 days", detail: "Budget-friendly site for local shops & services — pages, contact, mobile-first layout." },
+  { name: "Ordering / WhatsApp flow", range: "₹7,999 – 17,999", timeline: "1–3 weeks", detail: "Menu, cart, COD/UPI, and WhatsApp handoff without monthly platform fees." },
+  { name: "Admin + payments", range: "₹15,999 – 34,999", timeline: "2–5 weeks", detail: "Custom admin, order tracking, and payment flows when you outgrow a simple storefront." },
 ];
 
 const fitFor = {
@@ -146,7 +146,7 @@ const clientOutcomes = [
 const faqs = [
   {
     q: "How much does a typical project cost?",
-    a: "Ballpark for most work I take: brochure or business sites about ₹5,000–15,000; WhatsApp-first ordering or small commerce about ₹15,000–35,000; admin and custom payment flows about ₹30,000–60,000. After a short discovery call I send a fixed or milestone quote so the number is clear before work starts.",
+    a: "Small-business-friendly ballpark rates: brochure or business sites about ₹2,999–7,999; WhatsApp-first ordering or small commerce about ₹7,999–17,999; admin and custom payment flows about ₹15,999–34,999. After a short discovery call I send a fixed or milestone quote so the number is clear before work starts.",
   },
   {
     q: "Do you handle design, or do I need a designer?",
@@ -182,6 +182,7 @@ export const projects: Project[] = [
     slug: "ai-duniya",
     releaseDate: "Dec 2026",
     category: "web",
+    previewImage: "/previews/ai-duniya.webp",
     name: "AI Duniya",
     tagline: "Learning and innovation studio for making AI easier to understand",
     speciality: "AI learning experiences — practical courses, interactive labs, guided exams, and a focused site guide in one approachable platform.",
@@ -204,6 +205,7 @@ export const projects: Project[] = [
     slug: "alphatech-solutions",
     releaseDate: "Dec 2026",
     category: "web",
+    previewImage: "/previews/alphatech-solutions.webp",
     name: "AlphaTech Solutions",
     tagline: "Business website and Android-ready service platform for a technology studio",
     speciality: "Client-facing service delivery — clear packages, quote handoffs, mobile-ready PWA behavior, and a native Android build path.",
@@ -227,6 +229,7 @@ export const projects: Project[] = [
     slug: "ai-night-security",
     releaseDate: "Dec 2026",
     category: "web",
+    previewImage: "/previews/ai-night-security.webp",
     name: "AI Night Security",
     tagline: "Multi-tenant CCTV security platform with Supabase backend & token-gated camera view",
     speciality: "Security operations — package-based camera capacity, server-side bcrypt camera credentials in a private Postgres schema, and AI night incident triage.",
@@ -295,6 +298,7 @@ export const projects: Project[] = [
     slug: "studysphere",
     releaseDate: "Dec 2026",
     category: "campus",
+    previewImage: "/previews/studysphere.webp",
     name: "StudySphere",
     tagline: "Free academic hub for AKTU & CCSU B.Tech notes, PYQs, syllabus, and practicals",
     speciality: "Structured academic navigation — course-by-course subjects, verified notes, past papers, and an offline-ready PWA deployed on Cloudflare Pages + Workers.",
@@ -317,6 +321,7 @@ export const projects: Project[] = [
     slug: "pdfhub",
     releaseDate: "Dec 2026",
     category: "web",
+    previewImage: "/previews/pdfhub.webp",
     name: "PDFHub",
     tagline: "Privacy-first browser toolbox for 20+ everyday PDF and document utilities",
     speciality: "Local client-side processing — merge, split, rotate, watermark, image-to-PDF, and inspection utilities running inside the browser without server uploads.",
@@ -383,6 +388,7 @@ export const projects: Project[] = [
     slug: "proctorx",
     releaseDate: "Dec 2026",
     category: "campus",
+    previewImage: "/previews/proctorx.webp",
     name: "ProctorX",
     tagline: "Privacy-conscious online assessment platform with local AI signals and audit trails",
     speciality: "Assessment integrity — permission-first MediaPipe camera/audio signals, server-side MCQ scoring, configurable focus policies, and role-scoped review workflows.",
@@ -427,6 +433,7 @@ export const projects: Project[] = [
     slug: "ironclasp",
     releaseDate: "Dec 2026",
     category: "commerce",
+    previewImage: "/previews/ironclasp.webp",
     name: "IRONCLASP",
     tagline: "E-commerce store for a hardware manufacturer client",
     speciality: "Hardware commerce operations — Firestore-backed catalog and orders, protected admin access, manual phone-confirmation handoff, and free-tier deployment design.",
@@ -450,6 +457,7 @@ export const projects: Project[] = [
     slug: "pizza-connect",
     releaseDate: "Dec 2026",
     category: "commerce",
+    previewImage: "/previews/pizza-connect.webp",
     name: "Pizza Connect",
     tagline: "Production ordering PWA for a local pizzeria & bakery in Khurja",
     speciality: "WhatsApp-first ordering — a 54-item menu, persistent cart with inline quantity steppers, payment intent, and direct outlet confirmation.",
@@ -517,7 +525,7 @@ export const projects: Project[] = [
     slug: "taskclick",
     releaseDate: "Nov 2026",
     category: "web",
-    previewImage: "/previews/taskclick.png",
+    previewImage: "/previews/taskclick.webp",
     name: "TaskClick",
     tagline: "Review-first microtask rewards platform for India and the United States",
     speciality: "Trust-aware earning workflows — verified task completion, auditable points, review-first wallet states, country-ready payouts, and fraud controls.",
@@ -800,7 +808,17 @@ function HeroField() {
       <div className="hero-field-grid" aria-hidden="true" />
       <div className="hero-field-orbit hero-field-orbit-one" aria-hidden="true" />
       <div className="hero-field-orbit hero-field-orbit-two" aria-hidden="true" />
-      <div className="hero-field-core" aria-hidden="true" />
+      <div className="hero-field-orbit hero-field-orbit-three" aria-hidden="true" />
+      <div className="hero-field-core" aria-hidden="true">
+        <div className="hero-field-cube">
+          <span className="cube-face cube-front" />
+          <span className="cube-face cube-back" />
+          <span className="cube-face cube-right" />
+          <span className="cube-face cube-left" />
+          <span className="cube-face cube-top" />
+          <span className="cube-face cube-bottom" />
+        </div>
+      </div>
       <div className="hero-field-particles" aria-hidden="true">
         {Array.from({ length: 14 }, (_, index) => (
           <span
@@ -829,6 +847,7 @@ export default function Home() {
   const [visibleSections, setVisibleSections] = useState<Set<string>>(new Set());
   const [activeSection, setActiveSection] = useState("top");
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [showBackToTop, setShowBackToTop] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [themeTransitioning, setThemeTransitioning] = useState(false);
   const [activeProjectFilter, setActiveProjectFilter] = useState<(typeof projectFilters)[number]["id"]>("all");
@@ -940,6 +959,7 @@ export default function Home() {
       frame = 0;
       const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
       setScrollProgress(scrollableHeight > 0 ? Math.min(window.scrollY / scrollableHeight, 1) : 0);
+      setShowBackToTop(window.scrollY > 520);
     };
     const onScroll = () => {
       if (!frame) frame = window.requestAnimationFrame(updateScrollProgress);
@@ -984,10 +1004,10 @@ export default function Home() {
           <a className="brand" href="#top" onClick={closeMenu}>tushar<span className="brand-accent">.dev</span></a>
           <nav id="primary-navigation" className={`nav-links ${menuOpen ? "open" : ""}`} aria-label="Primary navigation">
             {[
+              ["Build Log", "#projects"],
               ["About Me", "#about"],
               ["Process", "#process"],
               ["Toolkit", "#skills"],
-              ["Build Log", "#projects"],
               ["FAQ", "#faq"],
               ["Résumé", "#resume"],
               ["WhatsApp", "https://wa.me/916396015608?text=Hi%20Tushar%2C%20I%20found%20your%20portfolio%20and%20I%27d%20like%20to%20discuss%20a%20project."],
@@ -1058,9 +1078,33 @@ export default function Home() {
 
             <div className="hero-visual reveal is-visible">
               <HeroField />
-              <div className="profile-card" aria-label="Profile specification">
+              <div
+                className="profile-card"
+                aria-label="Profile specification"
+                onPointerMove={(event) => {
+                  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+                  if (window.matchMedia("(hover: none)").matches) return;
+                  const el = event.currentTarget;
+                  const bounds = el.getBoundingClientRect();
+                  const px = Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width));
+                  const py = Math.min(1, Math.max(0, (event.clientY - bounds.top) / bounds.height));
+                  const nx = (px - 0.5) * 2;
+                  const ny = (py - 0.5) * 2;
+                  el.style.setProperty("--profile-rx", `${(-ny * 5.5).toFixed(2)}deg`);
+                  el.style.setProperty("--profile-ry", `${(nx * 6.5).toFixed(2)}deg`);
+                  el.style.setProperty("--spotlight-x", `${px * 100}%`);
+                  el.style.setProperty("--spotlight-y", `${py * 100}%`);
+                  el.classList.add("is-tilting");
+                }}
+                onPointerLeave={(event) => {
+                  const el = event.currentTarget;
+                  el.style.setProperty("--profile-rx", "0deg");
+                  el.style.setProperty("--profile-ry", "0deg");
+                  el.classList.remove("is-tilting");
+                }}
+              >
                 <div className="window-bar"><span className="window-dot" /><span className="window-dot" /><span className="window-dot" /><span className="window-title">Profile.json</span></div>
-                <div className="profile-photo-wrap"><img className="profile-photo" src="/tushar-solanki.jpg" alt="Tushar Solanki profile portrait" width="400" height="400" loading="lazy" /></div>
+                <div className="profile-photo-wrap"><img className="profile-photo" src="/tushar-solanki-cutout.png" alt="Tushar Solanki profile portrait" width="400" height="400" loading="lazy" /></div>
                 <div className="spec-list">
                   {[
                     ["Role", "Freelance Web Developer"],
@@ -1088,7 +1132,142 @@ export default function Home() {
           </div>
         </section>
 
-        <section className={`section reveal ${visibleSections.has("about") ? "is-visible" : ""}`} id="about" data-reveal>
+        <section className={`section reveal ${visibleSections.has("projects") ? "is-visible" : ""}`} id="projects" data-reveal>
+          <div className="wrap">
+            <div className="section-heading">
+              <p className="eyebrow">Projects</p>
+              <h2 className="section-title">Build log</h2>
+              <p className="section-sub">A running log of what I've shipped — filter by Client builds to see paid work first.</p>
+            </div>
+            <div className="project-filter-bar" role="group" aria-label="Filter projects by category">
+              <div className="project-filter-list">
+                {projectFilters.map((filter) => <button key={filter.id} type="button" className={`project-filter ${activeProjectFilter === filter.id ? "is-active" : ""}`} onClick={() => setActiveProjectFilter(filter.id)} aria-pressed={activeProjectFilter === filter.id}>{filter.label}</button>)}
+              </div>
+              <p className="project-filter-count" aria-live="polite">{visiblePortfolioProjects.length} published projects</p>
+            </div>
+            <div className="project-list">
+              {visiblePortfolioProjects.map((project, index) => (
+                <article
+                  className={`project-card project-card-enter ${activeProjectFilter === "all" && index >= 6 ? "is-compact" : ""}`}
+                  key={`${activeProjectFilter}-${project.name}`}
+                  style={{ animationDelay: `${index * 45}ms` }}
+                  onPointerMove={(event) => {
+                    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+                    if (window.matchMedia("(hover: none)").matches) return;
+                    const el = event.currentTarget;
+                    const bounds = el.getBoundingClientRect();
+                    const px = Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width));
+                    const py = Math.min(1, Math.max(0, (event.clientY - bounds.top) / bounds.height));
+                    const nx = (px - 0.5) * 2;
+                    const ny = (py - 0.5) * 2;
+                    const tiltX = (-ny * 4.8).toFixed(2);
+                    const tiltY = (nx * 5.8).toFixed(2);
+                    const shadowX = (nx * 16).toFixed(1);
+                    const shadowY = (20 + ny * 10).toFixed(1);
+                    el.style.setProperty("--spotlight-x", `${px * 100}%`);
+                    el.style.setProperty("--spotlight-y", `${py * 100}%`);
+                    el.style.setProperty("--tilt-x", `${tiltX}deg`);
+                    el.style.setProperty("--tilt-y", `${tiltY}deg`);
+                    el.style.setProperty("--tilt-scale", "1.01");
+                    el.style.setProperty("--shadow-x", `${shadowX}px`);
+                    el.style.setProperty("--shadow-y", `${shadowY}px`);
+                    el.style.setProperty("--glare-x", `${px * 100}%`);
+                    el.style.setProperty("--glare-y", `${py * 100}%`);
+                    el.style.setProperty("--light-intensity", `${(0.36 + (1 - Math.hypot(nx, ny) * 0.25) * 0.34).toFixed(2)}`);
+                    el.classList.add("is-tilting");
+                  }}
+                  onPointerLeave={(event) => {
+                    const el = event.currentTarget;
+                    el.style.removeProperty("--spotlight-x");
+                    el.style.removeProperty("--spotlight-y");
+                    el.style.setProperty("--tilt-x", "0deg");
+                    el.style.setProperty("--tilt-y", "0deg");
+                    el.style.setProperty("--tilt-scale", "1");
+                    el.style.setProperty("--shadow-x", "0px");
+                    el.style.setProperty("--shadow-y", "18px");
+                    el.style.setProperty("--glare-x", "30%");
+                    el.style.setProperty("--glare-y", "20%");
+                    el.style.setProperty("--light-intensity", "0.4");
+                    el.classList.remove("is-tilting");
+                  }}
+                >
+                  <ProjectMockup
+                    theme={project.theme}
+                    name={project.name}
+                    previewImage={project.previewImage}
+                    slug={project.slug}
+                    category={project.category}
+                    status={project.status}
+                    tagline={project.tagline}
+                    stack={project.stack}
+                    link={project.link}
+                  />
+                  <div className="project-info">
+                    <div className="project-topline"><span className={`project-status ${project.status}`}><span className="status-dot" />{project.statusLabel}</span><span className="project-meta">{project.isClient && <span className="client-badge">Client build</span>}<span className="release-badge">release · {project.releaseDate}</span><span className="project-status">{project.theme}</span></span></div>
+                    <h3 className="project-name">{project.name}</h3>
+                    <p className="project-tagline">{project.tagline}</p>
+                    <div className="project-speciality"><span>Speciality</span><p>{project.speciality}</p></div>
+                    <p className="project-description">{project.description}</p>
+                    <p className="project-contribution"><b>My contribution:</b> {project.contribution}</p>
+                    {project.results && (
+                      <section className="project-results" aria-label={`${project.name} project results`}>
+                        <p className="project-results-label">Project results</p>
+                        <div className="project-results-grid">
+                          {project.results.map((result) => (
+                            <div className="project-result" key={result.title}>
+                              <h4>{result.title}</h4>
+                              <p>{result.detail}</p>
+                            </div>
+                          ))}
+                        </div>
+                      </section>
+                    )}
+                    <div className="project-stack">{project.stack.map((item) => <span className="chip" key={item}>{item}</span>)}</div>
+                    <div className="project-evidence-links">
+                      <a className="project-link" href={`/projects/${project.slug}`}>view case study <ArrowUpRight size={14} /></a>
+                      {project.link ? <a className="project-link project-link-primary" href={project.link} target="_blank" rel="noopener noreferrer">{project.linkLabel} <ArrowUpRight size={14} /></a> : <span className="project-link">{project.linkLabel}</span>}
+                      {project.github && <a className="project-link project-github" href={project.github} target="_blank" rel="noopener noreferrer"><Github size={14} /> view source</a>}
+                      <a className="project-link project-whatsapp" href={`https://wa.me/916396015608?text=${encodeURIComponent(`Hi Tushar, I saw ${project.name} on your portfolio and want something similar.`)}`} target="_blank" rel="noopener noreferrer" onClick={() => track("contact_whatsapp", { location: "project_card", project: project.slug })}><MessageCircle size={14} /> similar build</a>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <div className="more-grid">
+              {moreProjects.map((project) => (
+                <article className="more-card" key={project.name}>
+                  <span className="more-status"><span className="status-dot" />{project.status}</span>
+                  <h4>{project.name}</h4>
+                  <p className="more-speciality">Speciality: {project.speciality}</p>
+                  <p>{project.description}</p>
+                  {project.link && (
+                    <a className="project-link project-link-primary more-card-link" href={project.link} target="_blank" rel="noopener noreferrer">
+                      {project.linkLabel || "view live site"} <ArrowUpRight size={14} />
+                    </a>
+                  )}
+                </article>
+              ))}
+            </div>
+            <section className="release-snapshot" aria-labelledby="release-snapshot-title">
+              <div className="section-heading">
+                <p className="eyebrow">Release snapshot · December 2026</p>
+                <h3 className="section-title" id="release-snapshot-title">What is live, and what still needs a real-world check</h3>
+                <p className="section-sub">This snapshot separates verified public releases from source-verified work and tasks that legitimately require owner data, a separate customer account, or a provider test session.</p>
+              </div>
+              <div className="more-grid">
+                {releaseSnapshot.map((item) => (
+                  <article className="more-card" key={item.title}>
+                    <span className="more-status"><span className="status-dot" />{item.state}</span>
+                    <h4>{item.title}</h4>
+                    <p>{item.detail}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section className={`section section-alt reveal ${visibleSections.has("about") ? "is-visible" : ""}`} id="about" data-reveal>
           <div className="wrap">
             <div className="section-heading">
               <p className="eyebrow">About</p>
@@ -1113,7 +1292,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className={`section section-alt reveal ${visibleSections.has("process") ? "is-visible" : ""}`} id="process" data-reveal>
+        <section className={`section reveal ${visibleSections.has("process") ? "is-visible" : ""}`} id="process" data-reveal>
           <div className="wrap">
             <div className="section-heading">
               <p className="eyebrow">Process</p>
@@ -1241,7 +1420,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className={`section reveal ${visibleSections.has("skills") ? "is-visible" : ""}`} id="skills" data-reveal>
+        <section className={`section section-alt reveal ${visibleSections.has("skills") ? "is-visible" : ""}`} id="skills" data-reveal>
           <div className="wrap">
             <div className="section-heading">
               <p className="eyebrow">Skills</p>
@@ -1259,7 +1438,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className={`section section-alt reveal ${visibleSections.has("integrations") ? "is-visible" : ""}`} id="integrations" data-reveal>
+        <section className={`section reveal ${visibleSections.has("integrations") ? "is-visible" : ""}`} id="integrations" data-reveal>
           <div className="wrap">
             <div className="section-heading">
               <p className="eyebrow">Integration experience</p>
@@ -1272,7 +1451,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className={`section reveal ${visibleSections.has("credentials") ? "is-visible" : ""}`} id="credentials" data-reveal>
+        <section className={`section section-alt reveal ${visibleSections.has("credentials") ? "is-visible" : ""}`} id="credentials" data-reveal>
           <div className="wrap">
             <div className="section-heading">
               <p className="eyebrow">Credentials</p>
@@ -1289,140 +1468,6 @@ export default function Home() {
                 </article>
               ))}
             </div>
-          </div>
-        </section>
-
-        <section className={`section section-alt reveal ${visibleSections.has("projects") ? "is-visible" : ""}`} id="projects" data-reveal>
-          <div className="wrap">
-            <div className="section-heading">
-              <p className="eyebrow">Projects</p>
-              <h2 className="section-title">Build log</h2>
-              <p className="section-sub">A running log of what I've shipped — filter by Client builds to see paid work first.</p>
-            </div>
-            <div className="project-filter-bar" role="group" aria-label="Filter projects by category">
-              <div className="project-filter-list">
-                {projectFilters.map((filter) => <button key={filter.id} type="button" className={`project-filter ${activeProjectFilter === filter.id ? "is-active" : ""}`} onClick={() => setActiveProjectFilter(filter.id)} aria-pressed={activeProjectFilter === filter.id}>{filter.label}</button>)}
-              </div>
-              <p className="project-filter-count" aria-live="polite">{visiblePortfolioProjects.length} published projects</p>
-            </div>
-            <div className="project-list">
-              {visiblePortfolioProjects.map((project, index) => (
-                <article
-                  className="project-card project-card-enter"
-                  key={`${activeProjectFilter}-${project.name}`}
-                  style={{ animationDelay: `${index * 45}ms` }}
-                  onPointerMove={(event) => {
-                    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-                    if (window.matchMedia("(hover: none)").matches) return;
-                    const el = event.currentTarget;
-                    const bounds = el.getBoundingClientRect();
-                    const px = Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width));
-                    const py = Math.min(1, Math.max(0, (event.clientY - bounds.top) / bounds.height));
-                    const nx = (px - 0.5) * 2;
-                    const ny = (py - 0.5) * 2;
-                    const tiltX = (-ny * 2.8).toFixed(2);
-                    const tiltY = (nx * 3.4).toFixed(2);
-                    const shadowX = (nx * 10).toFixed(1);
-                    const shadowY = (16 + ny * 6).toFixed(1);
-                    el.style.setProperty("--spotlight-x", `${px * 100}%`);
-                    el.style.setProperty("--spotlight-y", `${py * 100}%`);
-                    el.style.setProperty("--tilt-x", `${tiltX}deg`);
-                    el.style.setProperty("--tilt-y", `${tiltY}deg`);
-                    el.style.setProperty("--tilt-scale", "1.004");
-                    el.style.setProperty("--shadow-x", `${shadowX}px`);
-                    el.style.setProperty("--shadow-y", `${shadowY}px`);
-                    el.style.setProperty("--glare-x", `${px * 100}%`);
-                    el.style.setProperty("--glare-y", `${py * 100}%`);
-                    el.style.setProperty("--light-intensity", `${(0.28 + (1 - Math.hypot(nx, ny) * 0.25) * 0.28).toFixed(2)}`);
-                    el.classList.add("is-tilting");
-                  }}
-                  onPointerLeave={(event) => {
-                    const el = event.currentTarget;
-                    el.style.removeProperty("--spotlight-x");
-                    el.style.removeProperty("--spotlight-y");
-                    el.style.setProperty("--tilt-x", "0deg");
-                    el.style.setProperty("--tilt-y", "0deg");
-                    el.style.setProperty("--tilt-scale", "1");
-                    el.style.setProperty("--shadow-x", "0px");
-                    el.style.setProperty("--shadow-y", "18px");
-                    el.style.setProperty("--glare-x", "30%");
-                    el.style.setProperty("--glare-y", "20%");
-                    el.style.setProperty("--light-intensity", "0.4");
-                    el.classList.remove("is-tilting");
-                  }}
-                >
-                  <ProjectMockup
-                    theme={project.theme}
-                    name={project.name}
-                    previewImage={project.previewImage}
-                    slug={project.slug}
-                    category={project.category}
-                    status={project.status}
-                    tagline={project.tagline}
-                    stack={project.stack}
-                    link={project.link}
-                  />
-                  <div className="project-info">
-                    <div className="project-topline"><span className={`project-status ${project.status}`}><span className="status-dot" />{project.statusLabel}</span><span className="project-meta">{project.isClient && <span className="client-badge">Client build</span>}<span className="release-badge">release · {project.releaseDate}</span><span className="project-status">{project.theme}</span></span></div>
-                    <h3 className="project-name">{project.name}</h3>
-                    <p className="project-tagline">{project.tagline}</p>
-                    <div className="project-speciality"><span>Speciality</span><p>{project.speciality}</p></div>
-                    <p className="project-description">{project.description}</p>
-                    <p className="project-contribution"><b>My contribution:</b> {project.contribution}</p>
-                    {project.results && (
-                      <section className="project-results" aria-label={`${project.name} project results`}>
-                        <p className="project-results-label">Project results</p>
-                        <div className="project-results-grid">
-                          {project.results.map((result) => (
-                            <div className="project-result" key={result.title}>
-                              <h4>{result.title}</h4>
-                              <p>{result.detail}</p>
-                            </div>
-                          ))}
-                        </div>
-                      </section>
-                    )}
-                    <div className="project-stack">{project.stack.map((item) => <span className="chip" key={item}>{item}</span>)}</div>
-                    <div className="project-evidence-links">
-                      <a className="project-link" href={`/projects/${project.slug}`}>view case study <ArrowUpRight size={14} /></a>
-                      {project.link ? <a className="project-link project-link-primary" href={project.link} target="_blank" rel="noopener noreferrer">{project.linkLabel} <ArrowUpRight size={14} /></a> : <span className="project-link">{project.linkLabel}</span>}
-                      {project.github && <a className="project-link project-github" href={project.github} target="_blank" rel="noopener noreferrer"><Github size={14} /> view source</a>}
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-            <div className="more-grid">
-              {moreProjects.map((project) => (
-                <article className="more-card" key={project.name}>
-                  <span className="more-status"><span className="status-dot" />{project.status}</span>
-                  <h4>{project.name}</h4>
-                  <p className="more-speciality">Speciality: {project.speciality}</p>
-                  <p>{project.description}</p>
-                  {project.link && (
-                    <a className="project-link project-link-primary more-card-link" href={project.link} target="_blank" rel="noopener noreferrer">
-                      {project.linkLabel || "view live site"} <ArrowUpRight size={14} />
-                    </a>
-                  )}
-                </article>
-              ))}
-            </div>
-            <section className="release-snapshot" aria-labelledby="release-snapshot-title">
-              <div className="section-heading">
-                <p className="eyebrow">Release snapshot · December 2026</p>
-                <h3 className="section-title" id="release-snapshot-title">What is live, and what still needs a real-world check</h3>
-                <p className="section-sub">This snapshot separates verified public releases from source-verified work and tasks that legitimately require owner data, a separate customer account, or a provider test session.</p>
-              </div>
-              <div className="more-grid">
-                {releaseSnapshot.map((item) => (
-                  <article className="more-card" key={item.title}>
-                    <span className="more-status"><span className="status-dot" />{item.state}</span>
-                    <h4>{item.title}</h4>
-                    <p>{item.detail}</p>
-                  </article>
-                ))}
-              </div>
-            </section>
           </div>
         </section>
 
@@ -1523,13 +1568,22 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="footer">
-        <div className="wrap footer-inner">
-          <span>© 2026 Tushar Solanki</span>
-          <span className="footer-tagline">Built with React, TypeScript & Vite.</span>
-          <span>Available for freelance work · Khurja, UP</span>
-        </div>
-      </footer>
+        <footer className="footer">
+          <div className="wrap footer-inner">
+            <span>© 2026 Tushar Solanki</span>
+            <span className="footer-tagline">Built with React, TypeScript & Vite.</span>
+            <span>Available for freelance work · Khurja, UP</span>
+          </div>
+        </footer>
+        <button
+          type="button"
+          className={`back-to-top ${showBackToTop ? "is-visible" : ""}`}
+          onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
+          aria-label="Back to top"
+          title="Back to top"
+        >
+          <ArrowUp size={18} aria-hidden="true" />
+        </button>
     </div>
   );
 }
