@@ -832,7 +832,7 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [roleIndex, setRoleIndex] = useState(0);
   const [roleText, setRoleText] = useState("");
-  const [visibleSections, setVisibleSections] = useState<Set<string>>(new Set());
+  const [visibleSections, setVisibleSections] = useState<Set<string>>(() => new Set(["stats", "projects"]));
   const [activeSection, setActiveSection] = useState("top");
   const [scrollProgress, setScrollProgress] = useState(0);
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -989,7 +989,7 @@ export default function Home() {
           });
         });
       },
-      { rootMargin: "120px 0px 120px 0px", threshold: 0.01 },
+      { rootMargin: "200px 0px 200px 0px", threshold: 0 },
     );
     revealElements.forEach((element) => revealObserver.observe(element));
 
