@@ -1,6 +1,8 @@
-import { ArrowUp, ArrowUpRight, Check, Copy, Download, FileText, Github, Linkedin, Mail, Menu, MessageCircle, Moon, Phone, Send, Sun, X } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Check, Copy, Download, FileText, Github, Linkedin, Mail, Menu, MessageCircle, Moon, Phone, Search, Send, Sun, X } from "lucide-react";
 import { track } from "@vercel/analytics";
-import { lazy, Suspense, useEffect, useState, type CSSProperties, type FormEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type FormEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { CommandPalette } from "@/components/CommandPalette";
+import { CyberGlobe } from "@/components/CyberGlobe";
 import { buildContactEmailUrl, type ContactFormPayload } from "@/lib/contact";
 
 /* Design: Reference-led dark build log with editorial data panels, amber status accents, and responsive reveal motion across GitHub, Vercel, Netlify, and Cloudflare releases. */
@@ -411,6 +413,7 @@ export const projects: Project[] = [
     slug: "crocksy",
     releaseDate: "Dec 2026",
     category: "commerce",
+    previewImage: "/previews/crocksy.webp",
     name: "Crocksy",
     tagline: "Full-stack luxury crockery e-commerce platform",
     speciality: "Commerce operations — authentication, cart, wishlist, checkout, and admin control in one storefront.",
@@ -481,6 +484,7 @@ export const projects: Project[] = [
     slug: "tehsil-sahayak",
     releaseDate: "Dec 2026",
     category: "civic",
+    previewImage: "/previews/tehsil-sahayak.webp",
     name: "Tehsil Sahayak",
     tagline: "Bilingual civic-services guidance PWA for Uttar Pradesh residents",
     speciality: "Civic navigation — 100,800 source-traceable Hindi/English search phrasings linked to official service routes for certificates, land records, and grievances.",
@@ -503,6 +507,7 @@ export const projects: Project[] = [
     slug: "nestnavi",
     releaseDate: "Dec 2026",
     category: "web",
+    previewImage: "/previews/nestnavi.webp",
     name: "NestNavi",
     tagline: "Trust-first hostel, PG & co-living finder for students and working professionals",
     speciality: "Verified listing operations — Firebase-backed public records, a device-only shortlist, mobile drawer nav, and an authorised administrator workspace without placeholder properties.",
@@ -806,34 +811,17 @@ function HeroField() {
       role="img"
     >
       <div className="hero-field-grid" aria-hidden="true" />
-      <div className="hero-field-orbit hero-field-orbit-one" aria-hidden="true" />
-      <div className="hero-field-orbit hero-field-orbit-two" aria-hidden="true" />
-      <div className="hero-field-orbit hero-field-orbit-three" aria-hidden="true" />
-      <div className="hero-field-core" aria-hidden="true">
-        <div className="hero-field-cube">
-          <span className="cube-face cube-front" />
-          <span className="cube-face cube-back" />
-          <span className="cube-face cube-right" />
-          <span className="cube-face cube-left" />
-          <span className="cube-face cube-top" />
-          <span className="cube-face cube-bottom" />
-        </div>
-      </div>
-      <div className="hero-field-particles" aria-hidden="true">
-        {Array.from({ length: 14 }, (_, index) => (
-          <span
-            key={index}
-            style={{
-              "--particle-x": `${7 + ((index * 37) % 84)}%`,
-              "--particle-y": `${14 + ((index * 23) % 72)}%`,
-              "--particle-size": `${3 + ((index % 3) * 2)}px`,
-            } as CSSProperties}
-          />
-        ))}
+      <CyberGlobe />
+      <div className="hero-field-hud" aria-hidden="true">
+        <span className="hud-corner hud-tl" />
+        <span className="hud-corner hud-tr" />
+        <span className="hud-corner hud-bl" />
+        <span className="hud-corner hud-br" />
+        <span className="hud-tag">3D · NEURAL CORE</span>
       </div>
       <div className="hero-field-copy">
         <span>Interaction layer</span>
-        <strong>Move through the work.</strong>
+        <strong>Drag or tap the sphere.</strong>
         <p>Pointer and touch responsive</p>
       </div>
     </div>
@@ -855,16 +843,86 @@ export default function Home() {
   const [contactStarted, setContactStarted] = useState(false);
   const [contactStatus, setContactStatus] = useState("");
   const [copiedContact, setCopiedContact] = useState<"email" | "phone" | null>(null);
+  const [cmdOpen, setCmdOpen] = useState(false);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [istTime, setIstTime] = useState("");
+  const cursorGlowRef = useRef<HTMLDivElement | null>(null);
+  const toastTimerRef = useRef<number | undefined>(undefined);
+
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = window.setTimeout(() => setToastMessage(null), 2200);
+  };
 
   const copyContactValue = async (field: "email" | "phone", value: string) => {
     try {
       await navigator.clipboard.writeText(value);
       setCopiedContact(field);
+      showToast(field === "email" ? "Copied email to clipboard" : "Copied phone number");
       window.setTimeout(() => setCopiedContact((current) => (current === field ? null : current)), 2000);
     } catch {
       setContactStatus(`Copy ${value} directly if clipboard access is blocked.`);
     }
   };
+
+  useEffect(() => {
+    const formatIST = () => {
+      try {
+        return new Intl.DateTimeFormat("en-IN", {
+          timeZone: "Asia/Kolkata",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: true,
+        }).format(new Date()).toUpperCase() + " IST";
+      } catch {
+        return "IST";
+      }
+    };
+    setIstTime(formatIST());
+    const id = window.setInterval(() => setIstTime(formatIST()), 15000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setCmdOpen((open) => !open);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(hover: none)").matches) return;
+    const node = cursorGlowRef.current;
+    if (!node) return;
+    let frame = 0;
+    let mx = -999;
+    let my = -999;
+    const paint = () => {
+      frame = 0;
+      node.style.setProperty("--cursor-x", `${mx}px`);
+      node.style.setProperty("--cursor-y", `${my}px`);
+      node.classList.add("is-active");
+    };
+    const onMove = (event: PointerEvent) => {
+      mx = event.clientX;
+      my = event.clientY;
+      if (!frame) frame = window.requestAnimationFrame(paint);
+    };
+    const onLeave = () => node.classList.remove("is-active");
+    window.addEventListener("pointermove", onMove, { passive: true });
+    document.addEventListener("pointerleave", onLeave);
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointerleave", onLeave);
+    };
+  }, []);
 
   useEffect(() => {
     const savedTheme = window.localStorage.getItem("portfolio-theme");
@@ -883,6 +941,7 @@ export default function Home() {
     setTheme(nextTheme);
     document.documentElement.dataset.theme = nextTheme;
     window.localStorage.setItem("portfolio-theme", nextTheme);
+    showToast(`Switched to ${nextTheme} mode`);
   };
 
   useEffect(() => {
@@ -996,6 +1055,7 @@ export default function Home() {
 
   return (
     <div className={`site-shell ${themeTransitioning ? "theme-transitioning" : ""}`}>
+      <div className="cursor-glow" ref={cursorGlowRef} aria-hidden="true" />
       <a className="skip-link" href="#top">Skip to main content</a>
       <Suspense fallback={null}><Analytics /></Suspense>
       <header className="site-nav">
@@ -1031,6 +1091,17 @@ export default function Home() {
             })}
           </nav>
           <div className="nav-actions">
+            <button
+              type="button"
+              className="cmd-trigger"
+              onClick={() => setCmdOpen(true)}
+              aria-label="Open quick command palette"
+              title="Quick search (Ctrl+K)"
+            >
+              <Search size={13} aria-hidden="true" />
+              <span>Search</span>
+              <kbd>Ctrl K</kbd>
+            </button>
             <span className="availability"><span className="status-dot" />Available for freelance work</span>
             <button
               className={`theme-toggle ${themeTransitioning ? "is-transitioning" : ""}`}
@@ -1103,8 +1174,17 @@ export default function Home() {
                   el.classList.remove("is-tilting");
                 }}
               >
-                <div className="window-bar"><span className="window-dot" /><span className="window-dot" /><span className="window-dot" /><span className="window-title">Profile.json</span></div>
-                <div className="profile-photo-wrap"><img className="profile-photo" src="/tushar-solanki-cutout.png" alt="Tushar Solanki profile portrait" width="400" height="400" loading="lazy" /></div>
+                <div className="window-bar">
+                  <span className="window-bar-left"><span className="window-dot" /><span className="window-dot" /><span className="window-dot" /><span className="window-title">Profile.json</span></span>
+                  <span className="window-clock" aria-label="Local time in Khurja, India"><span className="window-clock-dot" aria-hidden="true" />{istTime || "IST"}</span>
+                </div>
+                <div className="profile-header-band">
+                  <div className="profile-monogram" aria-hidden="true">TS</div>
+                  <div className="profile-id">
+                    <strong>Tushar Solanki</strong>
+                    <span>Full-Stack &amp; AI/ML Builder</span>
+                  </div>
+                </div>
                 <div className="spec-list">
                   {[
                     ["Role", "Freelance Web Developer"],
@@ -1131,6 +1211,21 @@ export default function Home() {
             {stats.map((stat) => <AnimatedStat key={stat.label} {...stat} />)}
           </div>
         </section>
+
+        <div className="tech-marquee" aria-label="Core technologies and platforms">
+          <div className="tech-marquee-track">
+            {[
+              "React 19", "TypeScript", "Node.js", "Next.js", "Supabase", "Firebase & Firestore",
+              "PostgreSQL", "Tailwind CSS", "Cloudflare Workers", "Vercel", "Netlify", "tRPC",
+              "PWA Offline", "Capacitor Android", "WhatsApp Flows", "AI Workflows",
+              "React 19", "TypeScript", "Node.js", "Next.js", "Supabase", "Firebase & Firestore",
+              "PostgreSQL", "Tailwind CSS", "Cloudflare Workers", "Vercel", "Netlify", "tRPC",
+              "PWA Offline", "Capacitor Android", "WhatsApp Flows", "AI Workflows",
+            ].map((item, i) => (
+              <span className="tech-marquee-item" key={`${item}-${i}`} aria-hidden={i >= 16}>{item}</span>
+            ))}
+          </div>
+        </div>
 
         <section className={`section reveal ${visibleSections.has("projects") ? "is-visible" : ""}`} id="projects" data-reveal>
           <div className="wrap">
@@ -1584,6 +1679,18 @@ export default function Home() {
         >
           <ArrowUp size={18} aria-hidden="true" />
         </button>
+        <div className={`portfolio-toast ${toastMessage ? "is-visible" : ""}`} role="status" aria-live="polite">
+          <Check size={14} aria-hidden="true" />
+          <span>{toastMessage}</span>
+        </div>
+        <CommandPalette
+          open={cmdOpen}
+          onClose={() => setCmdOpen(false)}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          onCopy={copyContactValue}
+          projects={portfolioProjects}
+        />
     </div>
   );
 }
