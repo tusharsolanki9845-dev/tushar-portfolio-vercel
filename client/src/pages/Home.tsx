@@ -684,7 +684,36 @@ function AnimatedStat({ count, label }: { count: number; label: string }) {
   );
 }
 
-function ProjectMockup({ theme, name, previewImage }: { theme: Project["theme"]; name: string; previewImage?: string }) {
+function formatMockupHost(link: string | null, slug: string) {
+  if (!link) return `${slug}.local`;
+  try {
+    return new URL(link).hostname.replace(/^www\./, "");
+  } catch {
+    return `${slug}.app`;
+  }
+}
+
+function ProjectMockup({
+  theme,
+  name,
+  previewImage,
+  slug,
+  category,
+  status,
+  tagline,
+  stack,
+  link,
+}: {
+  theme: Project["theme"];
+  name: string;
+  previewImage?: string;
+  slug: string;
+  category: Project["category"];
+  status: Project["status"];
+  tagline: string;
+  stack: string[];
+  link: string | null;
+}) {
   if (previewImage) {
     return (
       <div className="project-stage" aria-hidden="false">
@@ -698,17 +727,30 @@ function ProjectMockup({ theme, name, previewImage }: { theme: Project["theme"];
     );
   }
 
+  const host = formatMockupHost(link, slug);
+  const topStack = stack.slice(0, 3);
+
   return (
     <div className="project-stage" aria-hidden="false">
       <div className="project-stage-shadow" aria-hidden="true" />
       <div className={`project-mockup ${theme}`} role="img" aria-label={`${name} project preview`}>
         <div className="project-mockup-glare" aria-hidden="true" />
         <div className="mockup-window">
-          <div className="mockup-top"><span /><span /><span /></div>
+          <div className="mockup-top">
+            <span className="mockup-dots" aria-hidden="true"><i /><i /><i /></span>
+            <span className="mockup-url">{host}</span>
+            <span className={`mockup-state ${status}`}>{status}</span>
+          </div>
           <div className="mockup-content">
-            <div className="mockup-kicker">{name} / build-preview</div>
-            <div className="mockup-heading">A working product, not a mockup.</div>
-            <div className="mockup-lines"><i /><i /><i /></div>
+            <div className="mockup-kicker">{category} · build preview</div>
+            <div className="mockup-heading">{name}</div>
+            <p className="mockup-tagline">{tagline}</p>
+            <div className="mockup-stack">
+              {topStack.map((item) => (
+                <span key={item}>{item}</span>
+              ))}
+            </div>
+            <div className="mockup-lines" aria-hidden="true"><i /><i /><i /></div>
           </div>
         </div>
       </div>
@@ -1217,7 +1259,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className={`section reveal ${visibleSections.has("integrations") ? "is-visible" : ""}`} id="integrations" data-reveal>
+        <section className={`section section-alt reveal ${visibleSections.has("integrations") ? "is-visible" : ""}`} id="integrations" data-reveal>
           <div className="wrap">
             <div className="section-heading">
               <p className="eyebrow">Integration experience</p>
@@ -1230,7 +1272,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className={`section section-alt reveal ${visibleSections.has("credentials") ? "is-visible" : ""}`} id="credentials" data-reveal>
+        <section className={`section reveal ${visibleSections.has("credentials") ? "is-visible" : ""}`} id="credentials" data-reveal>
           <div className="wrap">
             <div className="section-heading">
               <p className="eyebrow">Credentials</p>
@@ -1250,7 +1292,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className={`section reveal ${visibleSections.has("projects") ? "is-visible" : ""}`} id="projects" data-reveal>
+        <section className={`section section-alt reveal ${visibleSections.has("projects") ? "is-visible" : ""}`} id="projects" data-reveal>
           <div className="wrap">
             <div className="section-heading">
               <p className="eyebrow">Projects</p>
@@ -1276,25 +1318,22 @@ export default function Home() {
                     const bounds = el.getBoundingClientRect();
                     const px = Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width));
                     const py = Math.min(1, Math.max(0, (event.clientY - bounds.top) / bounds.height));
-                    // Center-weighted: stronger near edges, smooth near middle
                     const nx = (px - 0.5) * 2;
                     const ny = (py - 0.5) * 2;
-                    const tiltX = (-ny * 5).toFixed(2);
-                    const tiltY = (nx * 6).toFixed(2);
-                    // Shadow moves opposite the high side of the card
-                    const shadowX = (nx * 18).toFixed(1);
-                    const shadowY = (14 + ny * 10).toFixed(1);
-                    // Specular sits slightly above the pointer
+                    const tiltX = (-ny * 2.8).toFixed(2);
+                    const tiltY = (nx * 3.4).toFixed(2);
+                    const shadowX = (nx * 10).toFixed(1);
+                    const shadowY = (16 + ny * 6).toFixed(1);
                     el.style.setProperty("--spotlight-x", `${px * 100}%`);
                     el.style.setProperty("--spotlight-y", `${py * 100}%`);
                     el.style.setProperty("--tilt-x", `${tiltX}deg`);
                     el.style.setProperty("--tilt-y", `${tiltY}deg`);
-                    el.style.setProperty("--tilt-scale", "1.006");
+                    el.style.setProperty("--tilt-scale", "1.004");
                     el.style.setProperty("--shadow-x", `${shadowX}px`);
                     el.style.setProperty("--shadow-y", `${shadowY}px`);
                     el.style.setProperty("--glare-x", `${px * 100}%`);
                     el.style.setProperty("--glare-y", `${py * 100}%`);
-                    el.style.setProperty("--light-intensity", `${(0.35 + (1 - Math.hypot(nx, ny) * 0.25)).toFixed(2)}`);
+                    el.style.setProperty("--light-intensity", `${(0.28 + (1 - Math.hypot(nx, ny) * 0.25) * 0.28).toFixed(2)}`);
                     el.classList.add("is-tilting");
                   }}
                   onPointerLeave={(event) => {
@@ -1312,7 +1351,17 @@ export default function Home() {
                     el.classList.remove("is-tilting");
                   }}
                 >
-                  <ProjectMockup theme={project.theme} name={project.name} previewImage={project.previewImage} />
+                  <ProjectMockup
+                    theme={project.theme}
+                    name={project.name}
+                    previewImage={project.previewImage}
+                    slug={project.slug}
+                    category={project.category}
+                    status={project.status}
+                    tagline={project.tagline}
+                    stack={project.stack}
+                    link={project.link}
+                  />
                   <div className="project-info">
                     <div className="project-topline"><span className={`project-status ${project.status}`}><span className="status-dot" />{project.statusLabel}</span><span className="project-meta">{project.isClient && <span className="client-badge">Client build</span>}<span className="release-badge">release · {project.releaseDate}</span><span className="project-status">{project.theme}</span></span></div>
                     <h3 className="project-name">{project.name}</h3>
@@ -1351,14 +1400,14 @@ export default function Home() {
                   <p className="more-speciality">Speciality: {project.speciality}</p>
                   <p>{project.description}</p>
                   {project.link && (
-                    <a className="project-link project-link-primary" href={project.link} target="_blank" rel="noopener noreferrer" style={{ marginTop: "12px", display: "inline-flex" }}>
+                    <a className="project-link project-link-primary more-card-link" href={project.link} target="_blank" rel="noopener noreferrer">
                       {project.linkLabel || "view live site"} <ArrowUpRight size={14} />
                     </a>
                   )}
                 </article>
               ))}
             </div>
-            <section className="section" aria-labelledby="release-snapshot-title">
+            <section className="release-snapshot" aria-labelledby="release-snapshot-title">
               <div className="section-heading">
                 <p className="eyebrow">Release snapshot · December 2026</p>
                 <h3 className="section-title" id="release-snapshot-title">What is live, and what still needs a real-world check</h3>
@@ -1377,7 +1426,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className={`section section-alt reveal ${visibleSections.has("resume") ? "is-visible" : ""}`} id="resume" data-reveal>
+        <section className={`section reveal ${visibleSections.has("resume") ? "is-visible" : ""}`} id="resume" data-reveal>
           <div className="wrap">
             <div className="resume-grid">
               <div>
