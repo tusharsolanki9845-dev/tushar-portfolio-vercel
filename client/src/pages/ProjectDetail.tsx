@@ -1,5 +1,5 @@
-import { ArrowLeft, ArrowUpRight, ExternalLink, Github } from "lucide-react";
-import { useEffect } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, Github, Moon, Sun } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useRoute } from "wouter";
 
 import { projects } from "./Home";
@@ -43,7 +43,26 @@ function restoreHomepageMeta() {
 
 export default function ProjectDetail() {
   const [, params] = useRoute("/projects/:slug");
-  const project = projects.find((entry) => entry.slug === params?.slug);
+  const projectIndex = projects.findIndex((entry) => entry.slug === params?.slug);
+  const project = projectIndex >= 0 ? projects[projectIndex] : undefined;
+  const prevProject = projectIndex >= 0 ? projects[(projectIndex - 1 + projects.length) % projects.length] : undefined;
+  const nextProject = projectIndex >= 0 ? projects[(projectIndex + 1) % projects.length] : undefined;
+
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem("portfolio-theme");
+    const next = saved === "light" ? "light" : "dark";
+    setTheme(next);
+    document.documentElement.dataset.theme = next;
+  }, []);
+
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    document.documentElement.dataset.theme = next;
+    window.localStorage.setItem("portfolio-theme", next);
+  };
 
   useEffect(() => {
     if (!project) {
@@ -92,10 +111,33 @@ export default function ProjectDetail() {
     };
   }, [project]);
 
+  const themeButton = (
+    <button
+      className="theme-toggle"
+      type="button"
+      onClick={toggleTheme}
+      aria-pressed={theme === "light"}
+      aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+      title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+    >
+      <Sun className="theme-icon theme-icon-sun" size={15} aria-hidden="true" />
+      <span className="theme-track" aria-hidden="true"><span className="theme-thumb" /></span>
+      <Moon className="theme-icon theme-icon-moon" size={14} aria-hidden="true" />
+    </button>
+  );
+
   if (!project) {
     return (
       <main className="detail-shell" aria-labelledby="project-title">
-        <nav className="detail-nav" aria-label="Case study navigation"><div className="wrap detail-nav-inner"><a className="brand" href="/">tushar<span className="brand-accent">.dev</span></a><a className="detail-back" href="/#projects"><ArrowLeft size={15} /> Back to build log</a></div></nav>
+        <nav className="detail-nav" aria-label="Case study navigation">
+          <div className="wrap detail-nav-inner">
+            <a className="brand" href="/">tushar<span className="brand-accent">.dev</span></a>
+            <div className="detail-nav-actions">
+              <a className="detail-back" href="/#projects"><ArrowLeft size={15} /> Back to build log</a>
+              {themeButton}
+            </div>
+          </div>
+        </nav>
         <section className="detail-hero"><div className="wrap"><p className="detail-kicker">Project not found</p><h1 className="detail-title" id="project-title">This case study is not available.</h1><p className="detail-tagline">Return to the Build Log to explore the published project collection.</p></div></section>
       </main>
     );
@@ -104,7 +146,15 @@ export default function ProjectDetail() {
   return (
     <main className="detail-shell" aria-labelledby="project-title">
       <a className="skip-link" href="#case-study-content">Skip to case study</a>
-      <nav className="detail-nav" aria-label="Case study navigation"><div className="wrap detail-nav-inner"><a className="brand" href="/">tushar<span className="brand-accent">.dev</span></a><a className="detail-back" href="/#projects"><ArrowLeft size={15} /> Back to build log</a></div></nav>
+      <nav className="detail-nav" aria-label="Case study navigation">
+        <div className="wrap detail-nav-inner">
+          <a className="brand" href="/">tushar<span className="brand-accent">.dev</span></a>
+          <div className="detail-nav-actions">
+            <a className="detail-back" href="/#projects"><ArrowLeft size={15} /> Back to build log</a>
+            {themeButton}
+          </div>
+        </div>
+      </nav>
       <section className="detail-hero"><div className="wrap"><p className="detail-kicker">Portfolio case study · release {project.releaseDate}</p><h1 className="detail-title" id="project-title">{project.name}</h1><p className="detail-tagline">{project.tagline}</p></div></section>
       <section className="detail-section" id="case-study-content"><div className="wrap">
         {project.previewImage && <figure className="detail-preview"><img src={project.previewImage} alt={`${project.name} live interface preview`} /><figcaption>Selected view from the published interface.</figcaption></figure>}
@@ -113,7 +163,28 @@ export default function ProjectDetail() {
           <aside className="detail-facts"><span>Release status</span><strong>{project.statusLabel}</strong><span>Speciality</span><strong>{project.speciality}</strong><span>Release date</span><strong>{project.releaseDate}</strong></aside>
         </article>
       </div></section>
-      <section className="detail-section"><div className="wrap"><p className="detail-kicker">Evidence</p><h2 className="detail-section-title">What the project delivers</h2><div className="detail-results">{project.results?.map((result) => <article className="detail-result" key={result.title}><h3>{result.title}</h3><p>{result.detail}</p></article>)}</div><div className="project-stack" style={{ marginTop: 28 }}>{project.stack.map((item) => <span className="chip" key={item}>{item}</span>)}</div><a className="project-link" href="/#projects">Back to Build Log <ArrowUpRight size={14} /></a></div></section>
+      <section className="detail-section"><div className="wrap">
+        <p className="detail-kicker">Evidence</p>
+        <h2 className="detail-section-title">What the project delivers</h2>
+        <div className="detail-results">{project.results?.map((result) => <article className="detail-result" key={result.title}><h3>{result.title}</h3><p>{result.detail}</p></article>)}</div>
+        <div className="project-stack" style={{ marginTop: 28 }}>{project.stack.map((item) => <span className="chip" key={item}>{item}</span>)}</div>
+        <a className="project-link" href="/#projects">Back to Build Log <ArrowUpRight size={14} /></a>
+
+        {prevProject && nextProject && (
+          <nav className="detail-pager" aria-label="Adjacent case studies">
+            <a className="detail-pager-card" href={`/projects/${prevProject.slug}`}>
+              <span className="detail-pager-label"><ArrowLeft size={13} aria-hidden="true" /> Previous project</span>
+              <strong>{prevProject.name}</strong>
+              <span className="detail-pager-meta">{prevProject.category} · {prevProject.releaseDate}</span>
+            </a>
+            <a className="detail-pager-card detail-pager-next" href={`/projects/${nextProject.slug}`}>
+              <span className="detail-pager-label">Next project <ArrowRight size={13} aria-hidden="true" /></span>
+              <strong>{nextProject.name}</strong>
+              <span className="detail-pager-meta">{nextProject.category} · {nextProject.releaseDate}</span>
+            </a>
+          </nav>
+        )}
+      </div></section>
     </main>
   );
 }

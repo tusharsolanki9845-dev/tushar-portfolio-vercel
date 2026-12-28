@@ -445,7 +445,7 @@ export const projects: Project[] = [
     stack: ["Vanilla JS", "Node.js", "Express", "Firestore", "WhatsApp Confirmation", "PWA", "Vercel"],
     results: [
       { title: "Firestore-backed state", detail: "Products, orders, stock changes, and backup metadata moved from local JSON into transactional Firestore operations." },
-      { title: "Protected operations", detail: "Admin sessions are signed (`tusharsolanki9845@gmail.com` owner identity, env-driven server password); unauthenticated order-record access is rejected." },
+      { title: "Protected operations", detail: "Admin sessions are signed (owner-scoped identity, env-driven server password); unauthenticated order-record access is rejected." },
       { title: "Truthful request state", detail: "The public flow validates phone inputs cleanly and submits a request for WhatsApp phone confirmation before accepting any order." },
     ],
     status: "live",
@@ -1046,6 +1046,29 @@ export default function Home() {
     track("contact_form_started", { placement: "portfolio" });
   };
 
+  const copyContactMessage = async () => {
+    const topicLabels: Record<ContactFormPayload["topic"], string> = {
+      freelance: "A freelance project",
+      internship: "An internship opportunity",
+      collaboration: "A collaboration",
+      other: "Something else",
+    };
+    const text = [
+      `Name: ${contactForm.name || "(not provided)"}`,
+      `Email: ${contactForm.email || "(not provided)"}`,
+      `Topic: ${topicLabels[contactForm.topic]}`,
+      "",
+      contactForm.message || "(no message entered)",
+    ].join("\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      setContactStatus("Copied your message to the clipboard — paste it into WhatsApp or email.");
+      showToast("Copied message to clipboard");
+    } catch {
+      setContactStatus("Clipboard access was blocked. Copy the message text directly from the box.");
+    }
+  };
+
   const submitContactForm = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     track("contact_form_submitted", { placement: "portfolio", topic: contactForm.topic, handoff: "email_draft" });
@@ -1627,7 +1650,11 @@ export default function Home() {
                   <label className="contact-form-full">I'm reaching out about<select value={contactForm.topic} onChange={(event) => setContactForm((form) => ({ ...form, topic: event.target.value as ContactFormPayload["topic"] }))}><option value="freelance">A freelance project</option><option value="internship">An internship opportunity</option><option value="collaboration">A collaboration</option><option value="other">Something else</option></select></label>
                   <label className="contact-form-full">Message<textarea required maxLength={1000} rows={5} value={contactForm.message} onChange={(event) => setContactForm((form) => ({ ...form, message: event.target.value }))} placeholder="A few details about what you have in mind." /></label>
                 </div>
-                <div className="contact-form-footer"><button className="btn btn-primary" type="submit">Create email draft <Send size={15} /></button><p className="contact-status" aria-live="polite">{contactStatus}</p></div>
+                <div className="contact-form-footer">
+                  <button className="btn btn-primary" type="submit">Create email draft <Send size={15} /></button>
+                  <button className="btn" type="button" onClick={copyContactMessage}>Copy message <Copy size={14} /></button>
+                  <p className="contact-status" aria-live="polite">{contactStatus}</p>
+                </div>
               </form>
               <div className="contact-actions" aria-label="Other ways to contact Tushar">
                 <div className="contact-action-row">
