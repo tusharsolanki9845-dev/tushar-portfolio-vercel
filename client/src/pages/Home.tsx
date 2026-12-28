@@ -346,6 +346,7 @@ export const projects: Project[] = [
     slug: "omniflow",
     releaseDate: "Dec 2026",
     category: "web",
+    previewImage: "/previews/omniflow.webp",
     name: "OmniFlow",
     tagline: "Personal AI control center for task orchestration, approvals, and workflow tracking",
     speciality: "Unified personal operations — account-scoped tasking, approval queues, project timelines, and AI-assisted command workflows deployed on Netlify.",
@@ -358,10 +359,10 @@ export const projects: Project[] = [
       { title: "Live Netlify deployment", detail: "Hosted continuously on Netlify with responsive desktop and mobile layouts." },
     ],
     status: "live",
-    statusLabel: "live · Netlify (SSO-gated)",
+    statusLabel: "live · Netlify",
     theme: "industrial",
-    link: null,
-    linkLabel: "Live on Netlify (team SSO gated)",
+    link: "https://gentle-basbousa-10894f.netlify.app",
+    linkLabel: "view live site",
     github: "https://github.com/tusharsolanki9845-dev/omniflow-ai-control-center",
   },
   {
@@ -639,7 +640,7 @@ const portfolioProjects = [...projects].sort((left, right) => {
 });
 
 const releaseSnapshot = [
-  { state: "verified live", title: "Public releases across Vercel, Netlify & Cloudflare", detail: "AI Duniya, AlphaTech Solutions, Aeris, IEC College Campus Track (campustrack-iec.pages.dev), StudySphere (studysphere-44q.pages.dev), PDFHub (pdfhub-toolbox.netlify.app), ProctorX, AI Night Security, Pizza Connect, Tehsil Sahayak, NestNavi, IRONCLASP, Crocksy, and WebClient Hunter are verified across their live public URLs. OmniFlow (gentle-basbousa-10894f.netlify.app) is live behind Netlify team SSO, and TaskClick and AgentAtlas remain published with verified source and deployment configurations." },
+  { state: "verified live", title: "Public releases across Vercel, Netlify & Cloudflare", detail: "AI Duniya, AlphaTech Solutions, Aeris, IEC College Campus Track (campustrack-iec.pages.dev), StudySphere (studysphere-44q.pages.dev), PDFHub (pdfhub-toolbox.netlify.app), OmniFlow (gentle-basbousa-10894f.netlify.app), ProctorX, AI Night Security, Pizza Connect, Tehsil Sahayak, NestNavi, IRONCLASP, Crocksy, and WebClient Hunter are verified across their live public URLs. TaskClick and AgentAtlas remain published with verified source and deployment configurations." },
   { state: "verified live", title: "Role-based campus portal", detail: "IEC College Campus Track is live on Cloudflare Pages (campustrack-iec.pages.dev) with mandatory Student login/sign-up, subject-scoped Teacher roll call and internal marks, Administrator oversight, and interactive AKTU academic tools." },
   { state: "protected by design", title: "Private workspace boundary", detail: "WebClient Hunter keeps saved records and its protected audit route behind authentication, while the evidence-first public workspace remains available for exploration." },
   { state: "intentional human handoff", title: "Core product boundaries", detail: "Pizza Connect uses WhatsApp for custom-cake consultation, Crocksy uses COD or manual UPI confirmation, and NestNavi shows only authorised published listings without placeholder properties or public owner contacts." },
