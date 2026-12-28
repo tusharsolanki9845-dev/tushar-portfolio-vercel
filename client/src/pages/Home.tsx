@@ -369,6 +369,7 @@ export const projects: Project[] = [
     slug: "agentatlas",
     releaseDate: "Dec 2026",
     category: "web",
+    previewImage: "/previews/agentatlas.webp",
     name: "AgentAtlas",
     tagline: "3D global directory exclusively indexing verified free AI tools and location-aware discovery",
     speciality: "Interactive 3D globe exploration — curated free global AI catalog, region-aware matching, and Netlify serverless deployment configuration.",
@@ -381,10 +382,10 @@ export const projects: Project[] = [
       { title: "Pure free-AI focus", detail: "Curated specifically around free AI tools with resilient local fallback when external matching keys are absent." },
     ],
     status: "live",
-    statusLabel: "live source · 3D free AI directory",
+    statusLabel: "live · Vercel",
     theme: "civic",
-    link: null,
-    linkLabel: "Netlify setup in repo",
+    link: "https://agentatlas-tau.vercel.app",
+    linkLabel: "view live site",
     github: "https://github.com/tusharsolanki9845-dev/agentatlas",
   },
   {
@@ -545,10 +546,10 @@ export const projects: Project[] = [
       { title: "Clearer product surface", detail: "The public workbench now communicates verification, evidence, and payout boundaries at a glance, with responsive layouts tested at desktop and mobile widths." },
     ],
     status: "live",
-    statusLabel: "live · managed release · Vercel pending",
+    statusLabel: "live · Vercel",
     theme: "civic",
-    link: null,
-    linkLabel: "Vercel deployment pending",
+    link: "https://taskclick-murex.vercel.app",
+    linkLabel: "view live site",
     github: "https://github.com/tusharsolanki9845-dev/taskclick",
   },
   {
@@ -640,7 +641,7 @@ const portfolioProjects = [...projects].sort((left, right) => {
 });
 
 const releaseSnapshot = [
-  { state: "verified live", title: "Public releases across Vercel, Netlify & Cloudflare", detail: "AI Duniya, AlphaTech Solutions, Aeris, IEC College Campus Track (campustrack-iec.pages.dev), StudySphere (studysphere-44q.pages.dev), PDFHub (pdfhub-toolbox.netlify.app), OmniFlow (gentle-basbousa-10894f.netlify.app), ProctorX, AI Night Security, Pizza Connect, Tehsil Sahayak, NestNavi, IRONCLASP, Crocksy, and WebClient Hunter are verified across their live public URLs. TaskClick and AgentAtlas remain published with verified source and deployment configurations." },
+  { state: "verified live", title: "Public releases across Vercel, Netlify & Cloudflare", detail: "All 17 featured releases — including AI Duniya, AlphaTech Solutions, Aeris, IEC College Campus Track (campustrack-iec.pages.dev), StudySphere (studysphere-44q.pages.dev), PDFHub (pdfhub-toolbox.netlify.app), OmniFlow (gentle-basbousa-10894f.netlify.app), AgentAtlas (agentatlas-tau.vercel.app), TaskClick (taskclick-murex.vercel.app), ProctorX, AI Night Security, Pizza Connect, Tehsil Sahayak, NestNavi, IRONCLASP, Crocksy, and WebClient Hunter — are verified live across their public URLs." },
   { state: "verified live", title: "Role-based campus portal", detail: "IEC College Campus Track is live on Cloudflare Pages (campustrack-iec.pages.dev) with mandatory Student login/sign-up, subject-scoped Teacher roll call and internal marks, Administrator oversight, and interactive AKTU academic tools." },
   { state: "protected by design", title: "Private workspace boundary", detail: "WebClient Hunter keeps saved records and its protected audit route behind authentication, while the evidence-first public workspace remains available for exploration." },
   { state: "intentional human handoff", title: "Core product boundaries", detail: "Pizza Connect uses WhatsApp for custom-cake consultation, Crocksy uses COD or manual UPI confirmation, and NestNavi shows only authorised published listings without placeholder properties or public owner contacts." },
