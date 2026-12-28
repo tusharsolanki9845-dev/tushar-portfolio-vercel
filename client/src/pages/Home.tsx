@@ -1,6 +1,7 @@
 import { ArrowUp, ArrowUpRight, Check, Copy, Download, FileText, Github, Linkedin, Mail, Menu, MessageCircle, Moon, Phone, Search, Send, Sun, X } from "lucide-react";
 import { track } from "@vercel/analytics";
 import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type FormEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { BudgetEstimator } from "@/components/BudgetEstimator";
 import { CommandPalette } from "@/components/CommandPalette";
 import { CyberGlobe } from "@/components/CyberGlobe";
 import { buildContactEmailUrl, type ContactFormPayload } from "@/lib/contact";
@@ -1452,11 +1453,9 @@ export default function Home() {
                   </article>
                 ))}
               </div>
+              <BudgetEstimator onNotify={showToast} />
               <div className="pricing-cta-row">
-                <a className="btn btn-primary" href="https://wa.me/916396015608?text=Hi%20Tushar%2C%20I%20found%20your%20portfolio%20and%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noreferrer" onClick={() => track("contact_whatsapp", { location: "pricing" })}>
-                  Get a fixed quote on WhatsApp <MessageCircle className="btn-icon" size={15} />
-                </a>
-                <p className="hero-cta-note">Usually replies within a day</p>
+                <p className="hero-cta-note">Usually replies within a day · Fixed quote confirmed after a short discovery call.</p>
               </div>
             </div>
 
